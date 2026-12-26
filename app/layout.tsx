@@ -1,16 +1,9 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
-import './globals.css'
-import Site from '@/components/Site'
+import Script from 'next/script'
+import screen from '@/cinema/shell.generated.json'
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  variable: '--font-inter',
-  display: 'swap',
-})
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#f8f8f6' }
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#08090c' }
 
 export const metadata: Metadata = {
   title: 'Vaughn Robison — Producer, Director, Creative Strategist',
@@ -65,9 +58,14 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <head><link rel="mask-icon" href="/favicon-brown.svg" color="#4A3226" /></head>
-      <body>{children}<Site /></body>
+    <html lang="en">
+      <head><link rel="stylesheet" href={`/cinema-${screen.tag}.css`} /><link rel="mask-icon" href="/favicon-brown.svg" color="#4A3226" /></head>
+      <body className="dark" suppressHydrationWarning>
+        {children}
+        <div id="portfolio" dangerouslySetInnerHTML={{ __html: screen.shell }} />
+        <Script src={`/cinema-${screen.tag}.js`} strategy="afterInteractive" />
+        <noscript><p>Enable JavaScript to browse the films. <a href="mailto:info@vaughn-robison.com">Email Vaughn Robison</a></p></noscript>
+      </body>
     </html>
   )
 }

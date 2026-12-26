@@ -1,0 +1,914 @@
+[
+  [
+    "gloria-in-excelsis-deo",
+    "Gloria in Excelsis Deo",
+    "Music",
+    "Chance the Rapper · Cover artwork & motion",
+    "Cover design · Visual development · Motion design",
+    "/art/gloria-landscape.jpg",
+    {
+      "id": "gloria-in-excelsis-deo",
+      "cover": "/art/gloria-cover-3000.jpg",
+      "gallery": [],
+      "body": [],
+      "role": "Cover design · Visual development · Motion design",
+      "subtitle": "Chance the Rapper · December 2026",
+      "caseStudy": true,
+      "hoverPreview": true
+    }
+  ],
+  [
+    "coloring-book-europe",
+    "Coloring Book Europe",
+    "Design",
+    "Chance the Rapper · Tour posters",
+    "Poster design",
+    "/art/cb-europe-cinema.jpg",
+    {
+      "id": "coloring-book-europe",
+      "cover": "/art/cb-europe-tour-1200.jpg",
+      "gallery": [],
+      "body": [],
+      "role": "Poster design",
+      "subtitle": "Chance the Rapper · Spring 2027",
+      "caseStudy": "europe"
+    }
+  ],
+  [
+    "in-whose-name",
+    "In Whose Name?",
+    "Film",
+    "Kanye West · Feature documentary",
+    "Producer",
+    "/art/in-whose-name-scope.jpg",
+    {
+      "id": "in-whose-name",
+      "title": "IN WHOSE NAME?",
+      "subtitle": "Feature-Length Documentary",
+      "body": [
+        "A six-year portrait of Kanye West, In Whose Name? examines the tensions between creative ambition, belief, and public life.",
+        "Connected the creative edit to the practical requirements of release. Coordinated story-development workflows, theatrical DCP delivery, and materials needed for legal review, alongside press and marketing production."
+      ],
+      "role": "Producer",
+      "context": {
+        "text": "No. 8 in Amy Nicholson’s best films of 2025.",
+        "sourceLabel": "Los Angeles Times",
+        "sourceUrl": "https://www.latimes.com/entertainment-arts/movies/story/2025-12-05/best-movies-2025-where-to-find-them-sinners-hedda-eddington-one-battle-naked-gun-sirat"
+      },
+      "galleryLabel": "Film & Production",
+      "galleryColumns": 2,
+      "gallery": [
+        {
+          "photo": "/art/in-whose-name-1.jpg",
+          "caption": "In Whose Name? theatrical poster — Vaughn Robison, producer."
+        },
+        {
+          "photo": "/art/in-whose-name-2.jpg",
+          "caption": "Behind the scenes of In Whose Name?"
+        }
+      ],
+      "detailAspect": "2.39 / 1",
+      "cover": "/art/in-whose-name.jpg",
+      "local": [
+        "Trailer",
+        2.32,
+        true,
+        97.9
+      ],
+      "original": "https://vimeo.com/1171401539"
+    }
+  ],
+  [
+    "3333",
+    "3333",
+    "Music",
+    "Chance the Rapper · Music video",
+    "Lead Camera Operator · Editor",
+    "/art/3333-scope.jpg",
+    {
+      "id": "3333",
+      "title": "3333",
+      "subtitle": "Chance the Rapper · Music Video",
+      "body": [
+        "A live performance became the music video. Shot at the Minnesota State Fair, “3333” uses close, handheld camerawork to keep Chance the Rapper and the crowd in the same exchange.",
+        "The edit lets that real audience response carry the song's gratitude."
+      ],
+      "role": "Lead Camera Operator · Editor",
+      "cover": "/art/3333.jpg",
+      "gallery": [],
+      "original": "https://www.youtube.com/watch?v=ifRwRfdKrOE"
+    }
+  ],
+  [
+    "yeezy-stem-player",
+    "Yeezy Stem Player",
+    "Design",
+    "Yeezy · Pop-up concept",
+    "3D Design · Spatial Concept Development",
+    "/art/yeezy-stem-player-scope.jpg",
+    {
+      "id": "yeezy-stem-player",
+      "title": "YEEZY STEM PLAYER",
+      "titleLine2": "POP-UP ACTIVATION · 3D DESIGN + CONCEPT",
+      "subtitle": "3D Design · Concept Development · Activation Design",
+      "body": [
+        "The Stem Player's interface became the starting point for a space people could enter. Its circular form, tactile controls, and illuminated surface informed the 2022 pop-up concept.",
+        "Explored through 3D renders, sculptural booth studies, and a cruciform layout how the product's visual language could guide movement and hands-on interaction."
+      ],
+      "role": "3D Design · Spatial Concept Development",
+      "context": {
+        "text": "Device recognition · Stem Player received a Special Mention in TIME’s Best Inventions of 2022.",
+        "sourceLabel": "TIME",
+        "sourceUrl": "https://time.com/collections/best-inventions-2022/6230491/stem-player/"
+      },
+      "posterAspect": "16 / 9",
+      "posterMaxWidth": 900,
+      "galleryColumns": 2,
+      "gallery": [
+        {
+          "photo": "/art/yeezy-stem-player-1.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/yeezy-stem-player-2.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/yeezy-stem-player-3.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/yeezy-stem-player-4.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/yeezy-stem-player-5.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/yeezy-stem-player-6.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/yeezy-stem-player-7.jpg",
+          "caption": ""
+        }
+      ],
+      "cover": "/art/yeezy-stem-player.jpg",
+      "local": [
+        "Device study",
+        1.0,
+        true,
+        15.07
+      ]
+    }
+  ],
+  [
+    "chicago-bulls-just-don",
+    "Chicago Bulls × Just Don",
+    "Commercial",
+    "Mitchell & Ness · Commercial",
+    "Producer",
+    "/art/chicago-bulls-just-don-scope.jpg",
+    {
+      "id": "chicago-bulls-just-don",
+      "title": "CHICAGO BULLS",
+      "titleLine2": "JUST DON",
+      "subtitle": "Commercial Production",
+      "body": [
+        "A merchandise campaign seen through childhood imagination and Chicago's neighborhood courts. The film connects the Bulls' identity to the places where fans first make basketball their own.",
+        "Produced through XPOSURE for the Chicago Bulls, Mitchell & Ness, and Just Don's Fall 2024 collection."
+      ],
+      "role": "Producer",
+      "cover": "/art/chicago-bulls-just-don.jpg",
+      "gallery": [],
+      "local": [
+        "Campaign film",
+        1.7777777777777777,
+        true,
+        20.69
+      ],
+      "original": "https://vimeo.com/1171416564"
+    }
+  ],
+  [
+    "new-bible-belt",
+    "New Bible Belt",
+    "Live",
+    "Realtree · NYFW activation",
+    "Production · Documentation",
+    "/art/new-bible-belt-scope.jpg",
+    {
+      "id": "new-bible-belt",
+      "title": "NEW BIBLE BELT",
+      "subtitle": "NYFW Activation + Production",
+      "body": [
+        "A fashion-week activation built around giving clothes away. New Bible Belt's first public gathering paired a free clothing giveaway with a meeting place for artists and designers in September 2024.",
+        "Created with Realtree, the pop-up gave the group a physical space for creative exchange. Helped produce and document the gathering."
+      ],
+      "role": "Production · Documentation",
+      "link": "https://www.newbiblebelt.org",
+      "cover": "/art/new-bible-belt.jpg",
+      "gallery": [],
+      "local": [
+        "Event trailer",
+        1.7777777777777777,
+        true,
+        47.48
+      ],
+      "original": "https://vimeo.com/1171405239"
+    }
+  ],
+  [
+    "bearing-witness-cincinnati",
+    "Bearing Witness",
+    "Film",
+    "City of Cincinnati · Documentary",
+    "Director · Producer",
+    "/art/bearing-witness-cincinnati-scope.jpg",
+    {
+      "id": "bearing-witness-cincinnati",
+      "title": "BEARING WITNESS",
+      "titleLine2": "CINCINNATI",
+      "subtitle": "City of Cincinnati · Documentary",
+      "body": [
+        "Bearing Witness: Cincinnati follows families who have lost a loved one to violence and the advocates who stay beside them afterward.",
+        "Produced with the Cincinnati Police Department and co-producer Emma Mitsch, the documentary makes the daily work of victim assistance visible through the people receiving and providing that care.",
+        "The film was presented during the department's session at Ohio's Two Days in May Conference on Victim Assistance, bringing those experiences before professionals who support survivors."
+      ],
+      "role": "Director · Producer",
+      "link": "https://www.linkedin.com/posts/vaughn-robison-783ab61b0_my-most-recent-documentary-bearing-witness-activity-7464646679997231104-0aHw",
+      "linkLabel": "Vaughn’s documentary announcement",
+      "posterAspect": "3840 / 1330",
+      "posterMaxWidth": 900,
+      "galleryLabel": "Stills",
+      "galleryColumns": 1,
+      "gallery": [
+        {
+          "photo": "/art/bearing-witness-cincinnati-1.jpg",
+          "caption": ""
+        }
+      ],
+      "cover": "/art/bearing-witness-cincinnati.jpg"
+    }
+  ],
+  [
+    "chance-the-rapper",
+    "Acid Rap 10",
+    "Live",
+    "Chance the Rapper · Arena tour",
+    "Visual Documentation Producer",
+    "/art/chance-the-rapper-scope.jpg",
+    {
+      "id": "chance-the-rapper",
+      "title": "CHANCE THE RAPPER",
+      "titleLine2": "ACID RAP 10 ARENA TOUR",
+      "subtitle": "Acid Rap 10 Arena Tour Production",
+      "body": [
+        "Ten years after Acid Rap, Chance the Rapper brought the mixtape back to audiences in Chicago, New York, and Los Angeles.",
+        "Assembled and led the visual-production team documenting the anniversary shows. The work preserved the live performances and the audience response as a new chapter in the project's history."
+      ],
+      "role": "Visual Documentation Producer",
+      "context": {
+        "text": "Original mixtape · Acid Rap ranked No. 12 in Pitchfork’s albums of 2013.",
+        "sourceLabel": "Pitchfork",
+        "sourceUrl": "https://pitchfork.com/features/lists-and-guides/9293-the-top-50-albums-of-2013/?page=6"
+      },
+      "cover": "/art/chance-the-rapper.jpg",
+      "gallery": [],
+      "local": [
+        "New York recap",
+        1.7777777777777777,
+        true,
+        32.94
+      ],
+      "original": "https://vimeo.com/1171402172"
+    }
+  ],
+  [
+    "abel-paul-george",
+    "Abel Paul George",
+    "Commercial",
+    "Enigma Curation · Merchandise campaign",
+    "Director · Producer",
+    "/art/abel-paul-george-scope.jpg",
+    {
+      "id": "abel-paul-george",
+      "title": "ABEL PAUL GEORGE",
+      "subtitle": "Merchandise Commercial Campaign",
+      "body": [
+        "A limited garment release unfolds across three films. For Abel Paul George and Enigma Curation, the campaign uses Serra Retreat's architecture and mountain setting to give the collection a contemplative visual language.",
+        "Directed and produced the series, using place and pacing to introduce the work."
+      ],
+      "role": "Director · Producer",
+      "cover": "/art/abel-paul-george.jpg",
+      "gallery": [],
+      "local": [
+        "Campaign stills",
+        1.7777777777777777,
+        false,
+        18.0
+      ],
+      "original": "https://vimeo.com/1171404959"
+    }
+  ],
+  [
+    "pepsi-just-don",
+    "Pepsi × Just Don",
+    "Commercial",
+    "XPOSURE · Commercial",
+    "Producer",
+    "/art/pepsi-just-don-scope.jpg",
+    {
+      "id": "pepsi-just-don",
+      "title": "PEPSI × JUST DON",
+      "subtitle": "Commercial Production",
+      "body": [
+        "Pepsi and Just Don meet through Chicago's sports culture in a campaign film produced through XPOSURE.",
+        "The film premiered at a Pepsi event at the DuSable Black History Museum and Education Center, placing the collaboration in the city that shaped it."
+      ],
+      "role": "Producer",
+      "cover": "/art/pepsi-just-don.jpg",
+      "gallery": [],
+      "local": [
+        "Campaign stills",
+        1.7777777777777777,
+        false,
+        7.17
+      ],
+      "original": "https://vimeo.com/1171401895"
+    }
+  ],
+  [
+    "nba-experience",
+    "NBA Experience",
+    "Commercial",
+    "Disney Parks · Brand film",
+    "Talent & Writer",
+    "/art/nba-experience-scope.jpg",
+    {
+      "id": "nba-experience",
+      "title": "NBA EXPERIENCE",
+      "titleLine2": "JACK & VAUGHN",
+      "subtitle": "Disney · NBA · Brand Film",
+      "body": [
+        "Basketball becomes a shared language for siblings Jack and Vaughn in this Disney Parks film for NBA Experience."
+      ],
+      "role": "Talent & Writer",
+      "thumbnailPosition": "right center",
+      "thumbnailGrain": 0.17,
+      "cover": "/art/nba-experience.jpg",
+      "gallery": [],
+      "local": [
+        "Brand film",
+        1.7777777777777777,
+        true,
+        47.06
+      ],
+      "original": "https://vimeo.com/1245220828/bd3b14bcf0"
+    }
+  ],
+  [
+    "stars-out",
+    "Stars Out",
+    "Music",
+    "Chance the Rapper · Music video",
+    "Camera · Editing · Cover Art",
+    "/art/stars-out-scope.jpg",
+    {
+      "id": "stars-out",
+      "title": "STARS OUT",
+      "subtitle": "Chance the Rapper · Music Video",
+      "body": [
+        "“Stars Out” extends one visual direction across moving image and cover art. Filmed in Atlanta and Chicago, the video brings nightlife and performance into Chance the Rapper's Star Line rollout.",
+        "Shaped the camerawork, edit, and single artwork as connected parts of the release."
+      ],
+      "role": "Camera · Editing · Cover Art",
+      "galleryLabel": "Cover Art",
+      "galleryMaxWidth": 460,
+      "gallery": [
+        {
+          "photo": "/art/stars-out-1.jpg",
+          "caption": ""
+        }
+      ],
+      "cover": "/art/stars-out.jpg",
+      "local": [
+        "Music video excerpt",
+        1.7777777777777777,
+        true,
+        27.63
+      ],
+      "original": "https://www.youtube.com/watch?v=ywSYgBVkocM"
+    }
+  ],
+  [
+    "coloring-book-poster",
+    "Coloring Book",
+    "Design",
+    "Chance the Rapper · Tour poster",
+    "Poster Design",
+    "/art/coloring-book-poster-scope.jpg",
+    {
+      "id": "coloring-book-poster",
+      "title": "COLORING BOOK",
+      "titleLine2": "TEN YEAR ANNIVERSARY TOUR",
+      "subtitle": "Concert Poster Design",
+      "body": [
+        "Coloring Book's visual identity is reworked as a typographic tour poster. The design carries recognition of the original project into a composition built to read at concert scale, with North American dates integrated into the artwork."
+      ],
+      "role": "Poster Design",
+      "context": {
+        "text": "Album recognition · Coloring Book won Best Rap Album at the 2017 GRAMMYs.",
+        "sourceLabel": "Recording Academy",
+        "sourceUrl": "https://www.grammy.com/artists/chancelor-bennett/19614/"
+      },
+      "thumbnailPosition": "top",
+      "cover": "/art/coloring-book-poster.jpg",
+      "gallery": []
+    }
+  ],
+  [
+    "just-a-drop",
+    "Just a Drop",
+    "Music",
+    "Chance the Rapper · Music video",
+    "Producer · Editor",
+    "/art/just-a-drop-scope.jpg",
+    {
+      "id": "just-a-drop",
+      "title": "JUST A DROP",
+      "subtitle": "Chance the Rapper · Music Video",
+      "body": [
+        "A real landscape becomes the basis for a speculative world. At Vasquez Rocks, the terrain and open scale give “Just a Drop” its otherworldly setting.",
+        "Developed through conversations with Chance the Rapper about Star Line, the concept made location a creative tool. Secured the site and carried the film through production and editing."
+      ],
+      "role": "Producer · Editor",
+      "cover": "/art/just-a-drop.jpg",
+      "gallery": [],
+      "local": [
+        "Live at Ramova",
+        1.7777777777777777,
+        true,
+        32.51
+      ],
+      "original": "https://www.youtube.com/watch?v=FqofHYrDqMU"
+    }
+  ],
+  [
+    "victor",
+    "Victor",
+    "Music",
+    "Roc Nation · Album trailer",
+    "Producer",
+    "/art/victor-scope.jpg",
+    {
+      "id": "victor",
+      "title": "VICTOR",
+      "subtitle": "Roc Nation · Album Trailer",
+      "body": [
+        "Vic Mensa and Omari Hardwick introduce the world of Victor in this album trailer filmed in New York.",
+        "Produced through XPOSURE for the 2023 release, the film gives the album a cinematic introduction across Roc Nation's rollout."
+      ],
+      "role": "Producer",
+      "cover": "/art/victor.jpg",
+      "gallery": [],
+      "local": [
+        "Album trailer",
+        1.7777777777777777,
+        true,
+        53.63
+      ],
+      "original": "https://vimeo.com/1171416679"
+    }
+  ],
+  [
+    "yah-know",
+    "Yah Know",
+    "Music",
+    "Chance the Rapper · Music video",
+    "Camera Operator · Editor",
+    "/art/yah-know-scope.jpg",
+    {
+      "id": "yah-know",
+      "title": "YAH KNOW",
+      "subtitle": "Chance the Rapper · Music Video",
+      "body": [
+        "“YAH Know” brings painting into the music-video format through Chance the Rapper's collaboration with artist Mia Lee and Ghanaian singer King Promise.",
+        "Camera and editing work connect material filmed in Accra, Chicago, and Los Angeles, giving the Star Line project a visual form across places and disciplines."
+      ],
+      "role": "Camera Operator · Editor",
+      "cover": "/art/yah-know.jpg",
+      "gallery": [],
+      "local": [
+        "Handycam promo",
+        0.562962962962963,
+        true,
+        17.83
+      ],
+      "original": "https://www.youtube.com/watch?v=bcZsfqcBiog"
+    }
+  ],
+  [
+    "bad-boys-2",
+    "Bad Boys 2",
+    "Music",
+    "Chance the Rapper & Joey Purp · Music video",
+    "Lead Producer · Editor · Cover Art",
+    "/art/bad-boys-2-scope.jpg",
+    {
+      "id": "bad-boys-2",
+      "title": "BAD BOYS 2",
+      "subtitle": "Chance the Rapper ft. Joey Purp · Music Video",
+      "body": [
+        "Chance the Rapper and Joey Purp bring their Chicago connection into “Bad Boys 2,” a music video and single-artwork project within the Star Line rollout.",
+        "Production, location scouting, editing, and cover design carried the collaboration from the shoot to its release."
+      ],
+      "role": "Lead Producer · Editor · Cover Art",
+      "galleryLabel": "Cover Art",
+      "galleryMaxWidth": 460,
+      "gallery": [
+        {
+          "photo": "/art/bad-boys-2-1.jpg",
+          "caption": ""
+        }
+      ],
+      "cover": "/art/bad-boys-2.jpg",
+      "local": [
+        "Music video excerpt",
+        1.7777777777777777,
+        true,
+        13.74
+      ],
+      "original": "https://www.youtube.com/watch?v=_uFMbBVPPWg"
+    }
+  ],
+  [
+    "buried-alive",
+    "Buried Alive",
+    "Music",
+    "Chance the Rapper · Music video",
+    "Lead Producer",
+    "/art/buried-alive-scope.jpg",
+    {
+      "id": "buried-alive",
+      "title": "BURIED ALIVE",
+      "subtitle": "Chance the Rapper · Music Video",
+      "body": [
+        "“Buried Alive” gives visual form to the pressure and perseverance running through Chance the Rapper's song.",
+        "Led production from planning through final delivery, bringing the concept, crew, and finished film into alignment."
+      ],
+      "role": "Lead Producer",
+      "cover": "/art/buried-alive.jpg",
+      "gallery": [],
+      "local": [
+        "Music video excerpt",
+        1.7777777777777777,
+        true,
+        27.71
+      ],
+      "original": "https://www.youtube.com/watch?v=8BjfkpgbAEY"
+    }
+  ],
+  [
+    "highs-and-lows",
+    "The Highs & The Lows",
+    "Music",
+    "Chance the Rapper & Joey Bada$$ · Music video",
+    "Editor",
+    "/art/highs-and-lows-scope.jpg",
+    {
+      "id": "highs-and-lows",
+      "title": "THE HIGHS & THE LOWS",
+      "subtitle": "Chance the Rapper ft. Joey Bada$$ · Music Video",
+      "body": [
+        "Chance the Rapper and Joey Bada$$ share the frame in “The Highs & The Lows.”",
+        "The edit shapes the exchange between their performances, giving the song's changing rhythms a visual pace."
+      ],
+      "role": "Editor",
+      "cover": "/art/highs-and-lows.jpg",
+      "gallery": [],
+      "local": [
+        "Music video excerpt",
+        1.7777777777777777,
+        true,
+        29.95
+      ],
+      "original": "https://www.youtube.com/watch?v=uCEv2NMr46E"
+    }
+  ],
+  [
+    "hip-hop-nation",
+    "Hip Hop Nation",
+    "Live",
+    "SiriusXM · Virtual concert",
+    "Camera Operator · Editor",
+    "/art/hip-hop-nation-scope.jpg",
+    {
+      "id": "hip-hop-nation",
+      "title": "HIP HOP NATION",
+      "titleLine2": "LIVE FROM NEW YORK",
+      "subtitle": "Chance the Rapper · Virtual Concert (SiriusXM)",
+      "body": [
+        "Filmed live in New York for SiriusXM's Hip Hop Nation, this concert brings Chance the Rapper's performance into an intimate screen format.",
+        "Camera coverage and editing keep the focus on the live set for audiences watching beyond the room."
+      ],
+      "role": "Camera Operator · Editor",
+      "cover": "/art/hip-hop-nation.jpg",
+      "gallery": [],
+      "local": [
+        "Concert excerpt",
+        1.0,
+        true,
+        40.87
+      ],
+      "original": "https://www.youtube.com/watch?v=zvVkUPhocEw"
+    }
+  ],
+  [
+    "together-live",
+    "Together",
+    "Live",
+    "Chance the Rapper · Live performance",
+    "Lead Producer",
+    "/art/together-live-scope.jpg",
+    {
+      "id": "together-live",
+      "title": "TOGETHER",
+      "titleLine2": "LIVE PERFORMANCE",
+      "subtitle": "Chance the Rapper · Live Performance",
+      "body": [
+        "A live setting gives “Together” a direct, shared expression of its themes of family and community.",
+        "Led production of the performance film from the shoot through final delivery."
+      ],
+      "role": "Lead Producer",
+      "cover": "/art/together-live.jpg",
+      "gallery": [],
+      "local": [
+        "Camera study",
+        1.7777777777777777,
+        false,
+        10.67
+      ],
+      "original": "https://www.youtube.com/watch?v=bSYYrydVXBs"
+    }
+  ],
+  [
+    "same-drugs-doc",
+    "Same Drugs",
+    "Film",
+    "Chance the Rapper · Documentary",
+    "Director · Producer, featured concert footage",
+    "/art/same-drugs-doc-scope.jpg",
+    {
+      "id": "same-drugs-doc",
+      "title": "SAME DRUGS",
+      "titleLine2": "10 YEAR DOCUMENTARY",
+      "subtitle": "Chance the Rapper · Documentary",
+      "body": [
+        "Concert documentation becomes part of a longer cultural record in this tenth-anniversary look at “Same Drugs.”",
+        "Live footage Directed and produced at Chance the Rapper's earlier arena shows gives the documentary a way to revisit the song through its performance and audience."
+      ],
+      "role": "Director · Producer, featured concert footage",
+      "cover": "/art/same-drugs-doc.jpg",
+      "gallery": [],
+      "local": [
+        "Documentary",
+        1.7777777777777777,
+        true,
+        576.46
+      ],
+      "original": "https://www.youtube.com/watch?v=7JEDHWBd3WI"
+    }
+  ],
+  [
+    "black-star-line-festival",
+    "Black Star Line",
+    "Live",
+    "Black Star Line Festival · Event coverage",
+    "On-site Documentation Producer",
+    "/art/black-star-line-festival-scope.jpg",
+    {
+      "id": "black-star-line-festival",
+      "title": "BLACK STAR LINE",
+      "titleLine2": "FESTIVAL · ACCRA",
+      "subtitle": "Festival Documentation",
+      "body": [
+        "The first Black Star Line Festival called for a record of the whole gathering, beyond the concert alone.",
+        "Assembled a crew of Ghanaian filmmakers and produced a week of on-site documentation in Accra, including Chance the Rapper's conversation with Dave Chappelle at the University of Ghana. The coverage holds the performances, conversations, and encounters within the same record."
+      ],
+      "role": "On-site Documentation Producer",
+      "context": {
+        "text": "Festival context · Free gathering in Accra, with 52,000 attendees reported by Pollstar.",
+        "sourceLabel": "Pollstar",
+        "sourceUrl": "https://news.pollstar.com/2023/03/01/miracle-man-how-chance-the-rapper-produced-a-free-festival-in-ghana-for-52k-fans/"
+      },
+      "cover": "/art/black-star-line-festival.jpg",
+      "gallery": [],
+      "local": [
+        "Festival recap",
+        0.562962962962963,
+        true,
+        67.16
+      ],
+      "original": "https://www.youtube.com/watch?v=cXmS3nC1WVU"
+    }
+  ],
+  [
+    "donda-sessions",
+    "The Donda Sessions",
+    "Film",
+    "Enigma · Documentary series",
+    "Camera Operator · Editor",
+    "/art/donda-sessions-scope.jpg",
+    {
+      "id": "donda-sessions",
+      "title": "THE DONDA SESSIONS",
+      "titleLine2": "eTV · EPISODE 2",
+      "subtitle": "Enigma · Episodic Series",
+      "body": [
+        "The second episode of Enigma's eTV series documents the people and working process behind the Donda sessions.",
+        "Camera and editing work helped carry that behind-the-scenes material into the finished episode."
+      ],
+      "role": "Camera Operator · Editor",
+      "context": {
+        "text": "Album context · Donda became Kanye West’s tenth No. 1 album on the Billboard 200.",
+        "sourceLabel": "Pitchfork",
+        "sourceUrl": "https://pitchfork.com/news/kanye-west-donda-debuts-at-no-1-in-biggest-week-for-any-album-in-2021/"
+      },
+      "cover": "/art/donda-sessions.jpg",
+      "gallery": [],
+      "local": [
+        "Episode trailer",
+        0.562962962962963,
+        true,
+        19.33
+      ],
+      "original": "https://www.youtube.com/watch?v=jVRz5KWyqcA"
+    }
+  ],
+  [
+    "together",
+    "Together",
+    "Music",
+    "Chance the Rapper · Music video",
+    "Lead Camera Operator · Editor",
+    "/art/together-scope.jpg",
+    {
+      "id": "together",
+      "title": "TOGETHER",
+      "subtitle": "Chance the Rapper · Music Video",
+      "body": [
+        "“Together” uses archival footage alongside new performance to place a song inside a community's memory.",
+        "The edit connects Chance the Rapper's family and neighborhood to the spaces the DJ Premier-produced track asks people to hold onto."
+      ],
+      "role": "Lead Camera Operator · Editor",
+      "cover": "/art/together.jpg",
+      "gallery": [],
+      "local": [
+        "Music video excerpt",
+        1.7777777777777777,
+        true,
+        31.91
+      ],
+      "original": "https://www.youtube.com/watch?v=ZVwTX6WP-MM"
+    }
+  ],
+  [
+    "bobby",
+    "Bobby",
+    "Music",
+    "Bobby Beats · Album trailer",
+    "Producer",
+    "/art/bobby-scope.jpg",
+    {
+      "id": "bobby",
+      "title": "BOBBY",
+      "subtitle": "Bobby Beats · Album Trailer",
+      "body": [
+        "Chicago's Lincoln Park provides the setting for this introduction to Bobby Beats' album.",
+        "Produced through XPOSURE, the trailer places the music within the city's open spaces and everyday surroundings."
+      ],
+      "role": "Producer",
+      "cover": "/art/bobby.jpg",
+      "gallery": [],
+      "local": [
+        "Album trailer",
+        1.7777777777777777,
+        true,
+        41.3
+      ],
+      "original": "https://vimeo.com/1171417204"
+    }
+  ],
+  [
+    "black-star-line-poster",
+    "Black Star Line",
+    "Design",
+    "Black Star Line Festival · Poster design",
+    "Poster Design · Creative Direction · Art Direction",
+    "/art/black-star-line-poster-scope.jpg",
+    {
+      "id": "black-star-line-poster",
+      "title": "BLACK STAR LINE",
+      "titleLine2": "FESTIVAL · POSTER DESIGN",
+      "subtitle": "Poster Design · Creative Direction · Art Direction",
+      "body": [
+        "The Black Star becomes a shared visual anchor for the festival's lineup and diasporic purpose. Typography and art direction organize a wide range of performers into one identity for the inaugural free gathering in Accra."
+      ],
+      "role": "Poster Design · Creative Direction · Art Direction",
+      "posterAspect": "1200 / 1500",
+      "posterMaxWidth": 520,
+      "cover": "/art/black-star-line-poster.jpg",
+      "gallery": []
+    }
+  ],
+  [
+    "grammys-fyc-campaign",
+    "Star Line",
+    "Design",
+    "Chance the Rapper · GRAMMY campaign",
+    "Billboard Design · Creative Direction",
+    "/art/grammys-fyc-campaign-scope.jpg",
+    {
+      "id": "grammys-fyc-campaign",
+      "title": "STAR LINE",
+      "titleLine2": "GRAMMYs · FOR YOUR CONSIDERATION",
+      "subtitle": "Billboard Design · Creative Direction",
+      "body": [
+        "Star Line's visual identity is adapted for the scale and reading distance of outdoor media. The For Your Consideration campaign carries the album's artwork and message onto billboards in Nashville, Chicago, New York, and Los Angeles."
+      ],
+      "role": "Billboard Design · Creative Direction",
+      "posterAspect": "2200 / 1229",
+      "posterMaxWidth": 900,
+      "galleryLabel": "Out-of-Home",
+      "galleryColumns": 2,
+      "gallery": [
+        {
+          "photo": "/art/grammys-fyc-campaign-1.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/grammys-fyc-campaign-2.jpg",
+          "caption": ""
+        }
+      ],
+      "cover": "/art/grammys-fyc-campaign.jpg"
+    }
+  ],
+  [
+    "writings-on-the-wall",
+    "Writings on the Wall",
+    "Live",
+    "Chance the Rapper · Listening experience",
+    "Concept Development · Documentary Production · Creative Direction",
+    "/art/writings-on-the-wall-scope.jpg",
+    {
+      "id": "writings-on-the-wall",
+      "title": "WRITINGS ON THE WALL",
+      "titleLine2": "A STAR LINE LISTENING EXPERIENCE",
+      "subtitle": "Chance the Rapper · Listening Experience · Documentary",
+      "body": [
+        "We turned unreleased music into a shared physical experience. Across more than 20 shows in 2024, Writings on the Wall paired sound, visuals, and beanbag seating in an immersive listening environment.",
+        "New Bible Belt's creative community helped crew the tour city by city, connecting the music to local filmmakers and audiences. Helped develop the concept, documented the tour, and led its creative direction and branding."
+      ],
+      "role": "Concept Development · Documentary Production · Creative Direction",
+      "galleryLabel": "Flyers",
+      "galleryColumns": 2,
+      "gallery": [
+        {
+          "photo": "/art/writings-on-the-wall-1.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/writings-on-the-wall-2.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/writings-on-the-wall-3.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/writings-on-the-wall-4.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/writings-on-the-wall-5.jpg",
+          "caption": ""
+        },
+        {
+          "photo": "/art/writings-on-the-wall-6.jpg",
+          "caption": ""
+        }
+      ],
+      "cover": "/art/writings-on-the-wall.jpg",
+      "local": [
+        "Event recap",
+        1.7777777777777777,
+        true,
+        77.04
+      ],
+      "original": "https://www.youtube.com/watch?v=wueSv3Kl8Mo"
+    }
+  ]
+]

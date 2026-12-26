@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Cinema build products
+/public/films/same-drugs-doc.mp4
+/public/films/*.partial
+/public/cinema-*.css
+/public/cinema-*.js
+/cinema/*.generated.*

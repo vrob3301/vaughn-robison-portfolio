@@ -1,0 +1,25 @@
+<section id="viewer" hidden aria-label="Project screening">
+<div id="screenSpace">
+<div id="frame"><img class="spill" alt=""><div class="aperture"><img class="poster" alt=""><div id="player"></div></div>
+<a id="watch" hidden target="_blank" rel="noopener noreferrer"><span><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M1 2Q1 .4 2.5 1.2L12 6.65Q13.25 7.5 12 8.35L2.5 13.8Q1 14.6 1 13Z" fill="currentColor" stroke="none"/></svg><b>Watch music video</b><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12L12 2M3 2H12V11"/></svg></span></a>__CONTROLS__<button id="still" aria-label="View full image" hidden></button></div>
+</div>
+<section id="sheet" aria-label="About this project" tabindex="0" hidden>
+<div id="info"></div>
+<div id="galleryItems"></div><div id="upnext"></div>
+</section>
+__STORY__
+<div id="creditbar">
+<button class="arrow" id="previousFilm" aria-label="Previous project"><svg width="30" height="22" viewBox="0 0 34 22"><path d="M33 11H2M12 1L2 11 12 21"/></svg></button>
+<div id="credit"><h1></h1><p></p></div>
+<button class="arrow" id="nextFilm" aria-label="Next project"><svg width="30" height="22" viewBox="0 0 34 22"><path d="M1 11H32M22 1L32 11 22 21"/></svg></button>
+</div>
+<div id="dock">
+<button id="back"><svg width="19" height="18" viewBox="0 0 22 18"><path d="M21 9H1M9 1L1 9 9 17"/></svg><span>Back</span></button>
+<button id="notes" aria-expanded="false" aria-controls="sheet"><span>Project info</span><i>+</i></button>
+<div id="gloriaNav" role="navigation" aria-label="Project chapters"><button data-to="g-cover">Cover</button><button data-to="g-film">Film</button><button data-to="g-animation">Motion</button><button data-to="g-symbols">Symbols</button><button data-to="g-release">Release</button></div>
+<span id="source" class="mono"></span>
+<a id="original" target="_blank" rel="noopener noreferrer" hidden>Original ↗</a>
+</div>
+<div id="status" role="status" hidden></div>
+</section>
+<dialog id="lightbox" aria-label="Artwork viewer"><button id="zoomArt" hidden>Zoom in +</button><button id="dismiss">Close ×</button><button id="less" aria-label="Previous image">←</button><figure><span class="exhibit"><img alt=""></span><figcaption></figcaption></figure><button id="more" aria-label="Next image">→</button></dialog>

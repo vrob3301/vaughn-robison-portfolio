@@ -5,11 +5,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "prebuild": "node cinema/build.cjs",
+    "predev": "node cinema/build.cjs"
   },
   "dependencies": {
+    "esbuild": "0.28.2",
     "framer-motion": "^12.35.1",
-    "next": "16.4.2",
+    "motion": "15.0.3",
+    "next": "16.4.6",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },

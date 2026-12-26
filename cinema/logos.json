@@ -1,0 +1,26 @@
+{
+  "Los Angeles Times": {
+    "png": "/art/press-los-angeles-times.png",
+    "width": 164
+  },
+  "TIME": {
+    "png": "/art/press-time.png",
+    "width": 75
+  },
+  "Pitchfork": {
+    "png": "/art/press-pitchfork.png",
+    "width": 110
+  },
+  "Pollstar": {
+    "png": "/art/press-pollstar.png",
+    "width": 106
+  },
+  "Recording Academy": {
+    "png": "/art/press-recording-academy.png",
+    "width": 30
+  },
+  "Rolling Stone Italia": {
+    "width": 133,
+    "png": "/art/press-rolling-stone-italia.png"
+  }
+}

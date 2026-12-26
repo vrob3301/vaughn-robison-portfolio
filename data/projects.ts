@@ -29,6 +29,24 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'gloria-in-excelsis-deo',
+    title: 'Gloria in Excelsis Deo',
+    subtitle: 'Chance the Rapper · December 2026',
+    role: 'Cover design · Visual development · Motion design',
+    body: ['Vaughn Robison’s cover artwork, Catholic iconography and animation for Chance the Rapper’s Gloria in Excelsis Deo.'],
+    thumbnail: '/art/gloria-cover-3000.jpg',
+    cardImage: '/art/gloria-landscape.jpg',
+  },
+  {
+    id: 'coloring-book-europe',
+    title: 'Coloring Book Europe',
+    subtitle: 'Chance the Rapper · Europe & UK tour posters',
+    role: 'Poster design',
+    body: ['Vaughn Robison’s poster for the 2027 tour and selected city editions for Paris, Milan and London.'],
+    thumbnail: '/art/cb-europe-tour-3000.jpg',
+    cardImage: '/art/cb-europe-cinema.jpg',
+  },
   // ── Original Five ─────────────────────────────────────────────────────────
 
   {

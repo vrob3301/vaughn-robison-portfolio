@@ -263,5 +263,25 @@
     "width": 1440,
     "height": 1799,
     "encodingFormat": "image/jpeg"
+  },
+  "/art/gloria-cover-3000.jpg": {
+    "width": 3000,
+    "height": 3000,
+    "encodingFormat": "image/jpeg"
+  },
+  "/art/gloria-landscape.jpg": {
+    "width": 1880,
+    "height": 800,
+    "encodingFormat": "image/jpeg"
+  },
+  "/art/cb-europe-tour-3000.jpg": {
+    "width": 3000,
+    "height": 3900,
+    "encodingFormat": "image/jpeg"
+  },
+  "/art/cb-europe-cinema.jpg": {
+    "width": 1880,
+    "height": 800,
+    "encodingFormat": "image/jpeg"
   }
 }

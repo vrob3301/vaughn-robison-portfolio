@@ -1,0 +1,46 @@
+/* Mask only the picture. Buttons, focus rings and the surrounding light stay separate. */
+#frame{background:transparent;box-shadow:none;border-radius:0;--short:360px}
+.aperture{position:absolute;inset:0;isolation:isolate;overflow:hidden}
+.aperture,#galleryItems .exhibit img,#lightbox .exhibit img{
+  -webkit-mask:var(--window,none) center / 100% 100% no-repeat;
+  mask:var(--window,none) center / 100% 100% no-repeat;
+  border-radius:0
+}
+#frame:is(:fullscreen,.wide) .aperture{-webkit-mask:none;mask:none}
+#frame>.spill{
+  transition:opacity .3s ease;
+  filter:blur(clamp(18px,calc(var(--short)*.09),80px)) saturate(1.32);
+  opacity:.23
+}
+.dark #frame>.spill{opacity:.31}
+#frame:has(#reflection.on)>.spill{opacity:0}
+#frame #reflection{
+  --pad:calc(var(--short)*.023);
+  inset:calc(-1 * var(--pad));width:calc(100% + 2 * var(--pad));height:calc(100% + 2 * var(--pad));
+  filter:blur(clamp(15px,calc(var(--short)*.079),82px)) saturate(1.46) brightness(1.11);
+  transition:opacity .35s ease
+}
+#viewer #frame #reflection.on{opacity:.22}
+.dark #viewer #frame #reflection.on{opacity:.42}
+.exhibit{display:block;position:relative;isolation:isolate;--short:180px}
+#lightbox .exhibit{width:max-content;margin:auto}
+.exhibit:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--image,none) center / 100% 100% no-repeat;
+  filter:blur(clamp(10px,calc(var(--short)*.095),65px)) saturate(1.35);opacity:.2
+}
+.dark .exhibit:before,#lightbox .exhibit:before{opacity:.32}
+#info aside p{font:inherit;max-width:46ch;margin:0}
+:is(#info,.cb-pages) .press{display:flex;width:max-content;margin-top:6px;min-height:44px;max-width:100%}
+:is(#info,.cb-pages) .press img{
+ display:block;height:auto;max-width:100%;filter:brightness(.12);opacity:.9;
+ transition:opacity .23s ease,filter .3s ease
+}
+.dark :is(#info,.cb-pages) .press img{
+ filter:drop-shadow(0 0 2px #fff3) drop-shadow(0 0 9px #ffeed93b);opacity:1
+}
+:is(#info,.cb-pages) .press:where(:hover,:focus-visible) img{opacity:1}
+.dark :is(#info,.cb-pages) .press:where(:hover,:focus-visible) img{
+ filter:drop-shadow(0 0 3px #fff5) drop-shadow(0 0 11px #ffeed962)
+}
+@media(prefers-reduced-motion:reduce){#frame>.spill,#frame #reflection,:is(#info,.cb-pages) .press img{transition:none}}

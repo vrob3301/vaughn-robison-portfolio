@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/` },
     { url: `${siteUrl}/about`, images: [`${siteUrl}${portraitPath}`], lastModified: '2026-10-17' },
     { url: `${siteUrl}/publications` },
+    { url: `${siteUrl}/contact` },
     ...projects.map(project => ({
       url: `${siteUrl}/work/${project.id}`,
       ...(['in-whose-name', 'bearing-witness-cincinnati'].includes(project.id) ? { lastModified: '2026-10-17' } : {}),
