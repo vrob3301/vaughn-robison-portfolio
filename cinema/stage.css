@@ -73,3 +73,37 @@ header{transition:opacity 200ms ease}
 #visit:hover{background:rgba(150,145,140,.2);text-decoration:none}
 @media(max-width:500px){#visit{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){header,#stage{transition:none}}
+
+/* The camera and the project label stay centered independently of the footer. */
+#orbitScale{display:flex;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
+#orbitScale button{min-width:44px;min-height:44px}
+#orbitScale .mono{font-size:12px;color:var(--softer);font-variant-numeric:tabular-nums}
+#gallery.orbiting #caption{top:78%}
+#gallery.orbiting #stage{
+  -webkit-mask-image:linear-gradient(transparent max(66px,9%),black max(88px,13%),black 71%,transparent 75%);
+  mask-image:linear-gradient(transparent max(66px,9%),black max(88px,13%),black 71%,transparent 75%);
+}
+#gallery.orbiting .plate{cursor:zoom-in}
+#gallery.orbiting .plate[aria-current]{cursor:pointer}
+@media(max-width:740px){
+ #gallery.orbiting #caption{top:76%}
+ #gallery.orbiting #title{font-size:clamp(21px,6vw,31px)}
+ #gallery.orbiting #detail{font-size:12px}
+ #gallery.orbiting #label{gap:5px}
+ #orbitScale .mono{font-size:11px}
+}
+@media(max-height:690px){
+ #gallery.orbiting #caption{top:75%}
+ #gallery.orbiting #label{gap:3px}
+ #gallery.orbiting #title{font-size:21px}
+ #gallery.orbiting #detail{font-size:11px}
+}
+@media(max-height:520px){
+ #gallery.orbiting #caption{top:70%}
+ #gallery.orbiting #detail{display:none}
+ #gallery.orbiting #stage{
+  -webkit-mask-image:linear-gradient(transparent 49px,black max(60px,16%),black 65%,transparent 70%);
+  mask-image:linear-gradient(transparent 49px,black max(60px,16%),black 65%,transparent 70%);
+ }
+ #gallery.orbiting #title{font-size:19px}
+}

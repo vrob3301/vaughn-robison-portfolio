@@ -41,9 +41,17 @@ export function projection(scene,planes,refresh){
  uniform float lift;
  uniform sampler2D image;
  uniform sampler2D movie;
+ uniform sampler2D outgoing;
+ uniform vec4 dissolve;
  uniform float progress;
  vec3 sampleScreen(vec2 p,float lod){
    vec3 still=textureLod(image,p,lod).rgb;
+   if(dissolve.w>0.){
+     vec2 q=clamp(plane,vec2(-.499),vec2(.499))*dissolve.xy+.5+vec2(0.,dissolve.z);
+     float ratio=float(textureSize(outgoing,0).x)/float(textureSize(image,0).x);
+     vec3 prior=textureLod(outgoing,q,lod+log2(ratio)).rgb;
+     still=mix(still,prior,dissolve.w);
+   }
    if(progress<=0.)return still;
    vec2 filmSize=vec2(textureSize(movie,0));
    float relation=(params.x/params.y)/(filmSize.x/filmSize.y);
@@ -102,14 +110,16 @@ export function projection(scene,planes,refresh){
  const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vert));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,frag));gl.linkProgram(program)
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
  gl.useProgram(program)
- const U=Object.fromEntries(['viewport','origin','params','rot','bend','controls','colors','crop','lift','offsetY','movie','progress'].map(n=>[n,gl.getUniformLocation(program,n)]))
+ const U=Object.fromEntries(['viewport','origin','params','rot','bend','controls','colors','crop','lift','offsetY','movie','progress','outgoing','dissolve'].map(n=>[n,gl.getUniformLocation(program,n)]))
  const videoTexture=gl.createTexture()
  gl.uniform1i(U.movie,1)
+ gl.uniform1i(U.outgoing,2)
  gl.activeTexture(gl.TEXTURE1)
  gl.bindTexture(gl.TEXTURE_2D,videoTexture)
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
  for(let wrap of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,wrap,gl.CLAMP_TO_EDGE)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+ gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,videoTexture)
  gl.activeTexture(gl.TEXTURE0)
  let uploaded=null,time=-1
  const coords=[]
@@ -135,7 +145,7 @@ export function projection(scene,planes,refresh){
    if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;gl.viewport(0,0,W,H)}
    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)
    gl.uniform2f(U.viewport,w,h)
-   for(const {i,x,y,z,width,height,yaw,pitch,depth,opacity,zoom,curve,lift} of list.sort((a,b)=>a.z-b.z)){
+   for(const {i,x,y,z,width,height,yaw,pitch,depth,opacity,zoom,curve,lift,replace,blend} of list.sort((a,b)=>a.z-b.z)){
     if(opacity<.001)continue
     const pl=planes[i],r=width/height/pl.aspect,ry=yaw*Math.PI/180,rx=pitch*Math.PI/180
     const video=pl.movie
@@ -153,6 +163,13 @@ export function projection(scene,planes,refresh){
       if(strength>0)refresh();else pl.fadeFrom=0
     }
     gl.uniform1f(U.progress,strength)
+    if(blend){
+      const prior=planes[replace],aspect=width/height/prior.aspect
+      gl.activeTexture(gl.TEXTURE2)
+      gl.bindTexture(gl.TEXTURE_2D,prior.tex)
+      gl.activeTexture(gl.TEXTURE0)
+      gl.uniform4f(U.dissolve,Math.min(1,aspect),Math.min(1,1/aspect),prior.el.dataset.key==='3333'?-.29*(1-Math.min(1,1/aspect)):0,blend)
+    }else gl.uniform4f(U.dissolve,1,1,0,0)
     gl.bindTexture(gl.TEXTURE_2D,pl.tex)
     gl.uniform2f(U.crop,Math.min(1,r),Math.min(1,1/r))
     gl.uniform3f(U.origin,x,y,z)
