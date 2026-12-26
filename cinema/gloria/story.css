@@ -7,8 +7,26 @@
 .feature #gloriaNav{display:flex;justify-self:center;grid-column:2;grid-row:1;gap:clamp(18px,2.7vw,45px);font-size:13px}
 #gloriaNav button{color:var(--softer);transition:color .24s}
 #gloriaNav [aria-current],#gloriaNav button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
-#gloria{position:absolute;inset:var(--top) 0 var(--bottom);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;outline-offset:-2px;user-select:text;-webkit-user-select:text;--flow:calc(100dvh - var(--top) - var(--bottom));--spread:clamp(78px,12dvh,165px)}
-.g-pages{padding-inline:max(8vw,(100vw - 1400px)/2);overflow:clip}
+#gloria{position:absolute;inset:0;overflow:auto;scroll-padding-block:var(--top) var(--bottom);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;outline-offset:-2px;user-select:text;-webkit-user-select:text;--flow:calc(100dvh - var(--top) - var(--bottom));--spread:clamp(78px,12dvh,165px)}
+/* Let the artwork cast light past the content area. The two soft fades
+   stay fixed while the page scrolls behind the navigation. */
+#gloria{
+  --fade:linear-gradient(to bottom,
+    transparent calc(.36 * var(--top)),
+    #0001 calc(.54 * var(--top)),
+    #0004 calc(.68 * var(--top)),
+    #0009 calc(.8 * var(--top)),
+    #000e calc(.94 * var(--top)),
+    #000 calc(var(--top) + 6px),
+    #000 calc(100% - var(--bottom) - 6px),
+    #000e calc(100% - .94 * var(--bottom)),
+    #0009 calc(100% - .8 * var(--bottom)),
+    #0004 calc(100% - .68 * var(--bottom)),
+    #0001 calc(100% - .54 * var(--bottom)),
+    transparent calc(100% - .36 * var(--bottom)));
+  -webkit-mask-image:var(--fade);mask-image:var(--fade)
+}
+.g-pages{padding-block:var(--top) var(--bottom);padding-inline:max(8vw,(100vw - 1400px)/2);overflow:clip}
 #gloria .kicker{font-size:clamp(10px,.8vw,13px);line-height:1.55;letter-spacing:.115em}
 .g-start{display:grid;grid-template-columns:52% 1fr;align-items:center;gap:8%;min-height:var(--flow);padding:24px 0}
 .g-picture,.g-poster{display:block;width:100%;position:relative;isolation:isolate;cursor:zoom-in;min-height:0}

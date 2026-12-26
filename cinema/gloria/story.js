@@ -12,9 +12,15 @@ const tourVersions=[
  ['tour-3000','Europe & UK · 2027'],['paris-1080','Paris · Élysée Montmartre'],['milan-1080','Milan · Fabrique'],['london-1080','London · O2 Academy Brixton']
 ].map(([name,caption])=>({photo:'/art/cb-europe-'+name+'.jpg',caption}))
 let currentPiece='',artZoom,storySections=[]
+// Count only the unobscured area for chapter selection and video autoplay.
+function storyBounds(){
+ const rect=story.getBoundingClientRect(),style=getComputedStyle(story.firstElementChild)
+ const top=rect.top+parseFloat(style.paddingTop),bottom=rect.bottom-parseFloat(style.paddingBottom)
+ return {top,bottom,height:bottom-top}
+}
 function storyNavState(){
  if(story.hidden)return
- const mid=story.getBoundingClientRect().top+story.clientHeight*.41
+ const bounds=storyBounds(),mid=bounds.top+bounds.height*.41
  const last=story.scrollHeight-story.scrollTop-story.clientHeight<=2
  let id='g-cover'
  for(const section of storySections)if(section.getBoundingClientRect().top<mid)id=section.id
@@ -22,12 +28,12 @@ function storyNavState(){
    if(item.dataset.to===(last?storySections.at(-1)?.id:id))item.setAttribute('aria-current','location')
    else item.removeAttribute('aria-current')
  }
- updatePiece()
+ updatePiece(bounds)
 }
 let visiblePiece='',pieceTimes={},scrollFrame=0
-function updatePiece(){
+function updatePiece(bounds){
  if(story.hidden||full()||!biography.hidden)return
- const bounds=story.getBoundingClientRect()
+ bounds??=storyBounds()
  let kind='',best=0
  if(!document.hidden&&!dialog.open){
    for(const slot of story.querySelectorAll('.g-screen')){
