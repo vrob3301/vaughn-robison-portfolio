@@ -53,7 +53,15 @@ function prepareArt(){
 const tint=document.createElement('canvas'),falloff=document.createElement('canvas')
 const colors=tint.getContext('2d',{alpha:false})
 const feather=falloff.getContext('2d')
-function paintSpill(video,ctx,instant){
+const softened=document.createElement('canvas')
+const downsample=softened.getContext('2d',{alpha:false})
+// Fractional insets for the baked-in black mattes. Only the light sampler
+// looks inside them. The player still shows the complete original frame.
+const lightInsets={'donda-sessions':[.10,.30],'nba-experience':[0,.17]}
+const fullPicture=[0,0]
+let columns,rows
+const strips=(pixels,size,pad)=>[[0,1,0,pad],[0,pixels,pad,size],[pixels-1,1,pad+size,pad]]
+function paintSpill(video,ctx,[u,v]=fullPicture){
  const aspect=video.videoWidth/video.videoHeight
  if(!Number.isFinite(aspect)||!aspect)return
  const w=Math.round(100*Math.max(1,aspect)),h=Math.round(100*Math.max(1,1/aspect))
@@ -68,18 +76,19 @@ function paintSpill(video,ctx,instant){
      alpha.data[k]=255*(.63*Math.exp(-t*t/.012)+.37*Math.exp(-t*t/.045))
    }
    feather.putImageData(alpha,0,0)
-   instant=true
+   softened.width=tint.width*4;softened.height=tint.height*4
+   columns=strips(tint.width,w,pad);rows=strips(tint.height,h,pad)
+   downsample.imageSmoothingQuality='high'
+   colors.imageSmoothingQuality='high'
  }
- // Downsample once and diffuse the outer colors. Blend successive samples
- // here, before applying the falloff, to avoid flicker on short cuts.
- colors.globalAlpha=instant?1:.43
- colors.imageSmoothingQuality='high'
- colors.drawImage(video,0,0,tint.width,tint.height)
+ // Soften spatially, never across time. A hard cut replaces every sample,
+ // including the outermost color, with no trace of the previous scene.
+ const x=u*video.videoWidth,y=v*video.videoHeight
+ downsample.drawImage(video,x,y,video.videoWidth-2*x,video.videoHeight-2*y,0,0,softened.width,softened.height)
+ colors.drawImage(softened,0,0,tint.width,tint.height)
  ctx.clearRect(0,0,W,H)
  // Extend the outer texels so that bright subjects don't color the opposite edge.
- const strips=(pixels,size)=>[[0,1,0,pad],[0,pixels,pad,size],[pixels-1,1,pad+size,pad]]
- const rows=strips(tint.height,h)
- for(const [x,sw,left,dw] of strips(tint.width,w))for(const [y,sh,top,dh] of rows)
+ for(const [x,sw,left,dw] of columns)for(const [y,sh,top,dh] of rows)
    ctx.drawImage(tint,x,y,sw,sh,left,top,dw,dh)
  ctx.globalCompositeOperation='destination-in'
  ctx.drawImage(falloff,0,0)

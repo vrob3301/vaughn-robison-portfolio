@@ -1,7 +1,7 @@
 const controls=$('#controls'),playBtn=$('#play'),sound=$('#sound'),expand=$('#expand'),seek=$('#scrub'),glow=$('#reflection')
 const light=glow.getContext('2d',{alpha:true})
 const level=$('#level')
-let current=null,muted=false,volume=1,idleTimer,glowTimer,held=false,wasRunning=false,lastTouch=0
+let current=null,muted=false,volume=1,idleTimer,held=false,wasRunning=false,lastTouch=0
 const full=()=>document.fullscreenElement===frame||document.webkitFullscreenElement===frame||frame.classList.contains('wide')
 const timeCode=secs=>{const n=Math.max(0,Math.floor(secs||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
 function describe(btn,name){btn.title=name;btn.setAttribute('aria-label',name)}
@@ -37,12 +37,48 @@ function refreshControls(){
  controls.classList.toggle('fullscreen',full())
  progress();awaken()
 }
-function drawLight(){
- if(!current||document.hidden||(reduce.matches&&!current.paused&&glow.classList.contains('on'))||full()||current.readyState<2)return
- paintSpill(current,light,!glow.classList.contains('on')||current.paused)
- glow.classList.add('on')
+// Follow the presented video frame without a timer, a second decoder or
+// a delayed animation frame. Keep just one outstanding callback per player.
+let pendingLight=null
+function stopLight(){
+ const ticket=pendingLight
+ pendingLight=null
+ if(!ticket)return
+ if(ticket.native)ticket.video.cancelVideoFrameCallback(ticket.id)
+ else cancelAnimationFrame(ticket.id)
 }
-function stopLight(){clearInterval(glowTimer)}
+function drawLight(){
+ const v=current
+ if(!v||document.hidden||full()||v.readyState<2||v.seeking)return
+ paintSpill(v,light,v.lightInset)
+ if(!glow.classList.contains('on'))glow.classList.add('on')
+}
+function followLight(){
+ const v=current
+ if(!v||pendingLight||v.paused||v.ended||v.seeking||document.hidden||full()||reduce.matches)return
+ const native=!!(v.requestVideoFrameCallback&&v.cancelVideoFrameCallback)
+ const ticket=pendingLight={video:v,native,id:0}
+ let last=-1
+ function next(){
+   if(pendingLight!==ticket||current!==v)return
+   if(v.paused||v.ended||v.seeking||document.hidden||full()||reduce.matches){
+     pendingLight=null
+     return
+   }
+   const sample=native?0:(v.getVideoPlaybackQuality?.().totalVideoFrames||v.currentTime)
+   if(native||last!==sample){drawLight();last=sample}
+   ticket.id=native?v.requestVideoFrameCallback(next):requestAnimationFrame(next)
+ }
+ ticket.id=native?v.requestVideoFrameCallback(next):requestAnimationFrame(next)
+}
+function syncLight(){
+ stopLight()
+ if(!current||document.hidden||full())return
+ drawLight()
+ followLight()
+}
+document.addEventListener('visibilitychange',syncLight)
+reduce.addEventListener('change',syncLight)
 function clearPlayer(){
  frame.querySelectorAll(".carry").forEach(c=>c.remove())
  clearTimeout(idleTimer);stopLight()
@@ -50,6 +86,7 @@ function clearPlayer(){
  viewer.classList.remove('idle')
  controls.hidden=true
  glow.classList.remove('on')
+ light.clearRect(0,0,glow.width,glow.height)
  const v=current;current=null
  if(v){v.pause();v.removeAttribute('src');v.load()}
  media.replaceChildren();media.classList.remove('ready','fallback')
@@ -85,7 +122,7 @@ async function toggleFull(){
    else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen()
    else frame.classList.add('wide')
  }catch{frame.classList.toggle('wide')}
- refreshControls()
+ refreshControls();syncLight()
 }
 function playerKeys(e){
  if(!current||(viewer.classList.contains('feature')&&!visiblePiece))return false
@@ -106,6 +143,7 @@ function player(p,key,options={}){
  const cut=p[6].local
  if(!cut)return
  const v=current=document.createElement('video')
+ v.lightInset=lightInsets[p[0]]
  if(options.poster)v.poster=options.poster
  if(options.position>0)v.addEventListener('loadedmetadata',()=>{if(current===v)v.currentTime=Math.min(v.duration,options.position)},{once:true})
  v.controls=false;v.playsInline=true;v.preload='auto';v.disablePictureInPicture=true
@@ -126,14 +164,15 @@ function player(p,key,options={}){
  controls.hidden=false
  media.append(v)
  v.addEventListener('loadeddata',()=>{if(current===v){media.classList.add('ready');drawLight()}})
- v.addEventListener('playing',()=>{if(current===v){media.classList.add('ready');stopLight();drawLight();glowTimer=setInterval(drawLight,125)}})
+ v.addEventListener('playing',()=>{if(current===v){media.classList.add('ready');syncLight()}})
+ v.addEventListener('seeking',()=>{if(current===v)stopLight()})
  for(let evt of ['loadedmetadata','durationchange','play','playing','pause','ended','volumechange'])v.addEventListener(evt,()=>{
    if(v!==current)return
-   if(v.paused){stopLight();drawLight()}
+   if(evt==='pause'||evt==='ended')syncLight()
    refreshControls()
  })
  v.ontimeupdate=()=>{if(current===v)progress()}
- v.onseeked=()=>{if(current===v)drawLight()}
+ v.onseeked=()=>{if(current===v)syncLight()}
  v.onerror=()=>{
    if(v!==current||seq!==key)return
    clearPlayer()
@@ -172,4 +211,4 @@ seek.oninput=()=>{if(current){current.currentTime=Number(seek.value);progress();
 function finishSeek(){if(!held)return;if(wasRunning&&current)resume(current);held=wasRunning=false;awaken()}
 window.addEventListener('pointerup',finishSeek)
 window.addEventListener('pointercancel',finishSeek)
-for(let evt of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(evt,()=>{refreshControls();drawLight()})
+for(let evt of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(evt,()=>{refreshControls();syncLight()})

@@ -13,7 +13,7 @@
 }
 #frame:is(:fullscreen,.wide) .aperture{-webkit-mask:none;mask:none}
 #frame>.spill{
-  transition:opacity .3s ease;
+  transition:none;
   filter:blur(clamp(18px,calc(var(--short)*.09),80px)) saturate(1.32);
   opacity:.23
 }
@@ -22,11 +22,11 @@
 #frame #reflection{
   --pad:calc(var(--short)*.36);
   inset:calc(-1 * var(--pad));width:calc(100% + 2 * var(--pad));height:calc(100% + 2 * var(--pad));
-  filter:blur(clamp(4px,calc(var(--short)*.032),30px)) saturate(1.28);
-  transition:opacity .3s ease
+  filter:blur(clamp(4px,calc(var(--short)*.042),32px)) saturate(1.17);
+  transition:none
 }
-#viewer #frame #reflection.on{opacity:.18}
-.dark #viewer #frame #reflection.on{opacity:.33}
+#viewer #frame #reflection.on{opacity:.15}
+.dark #viewer #frame #reflection.on{opacity:.265}
 .exhibit{display:block;position:relative;isolation:isolate;--short:180px}
 #lightbox .exhibit{width:max-content;margin:auto}
 .exhibit:before{
