@@ -1,22 +1,22 @@
 // Signed distance in units of the shorter side. The glow and the picture
 // follow the same rounded contour, even when switching aspect ratios.
-function edgeDistance(x,y,w,h){
- const r=.108,dx=Math.abs(x-w/2)-w/2+r,dy=Math.abs(y-h/2)-h/2+r
+function edgeDistance(x,y,w,h,r=.108){
+ const dx=Math.abs(x-w/2)-w/2+r,dy=Math.abs(y-h/2)-h/2+r
  return r-Math.hypot(Math.max(0,dx),Math.max(0,dy))-Math.min(0,Math.max(dx,dy))
 }
 const masks=new Map()
-function windowMask(w,h){
+function windowMask(w,h,softness=1){
  const aspect=Math.min(6,Math.max(1/6,w/h))
  const width=Math.round(160*Math.max(1,aspect)),height=Math.round(160*Math.max(1,1/aspect))
- const key=width+'x'+height
+ const key=width+'x'+height+'@'+softness
  if(masks.has(key))return masks.get(key)
  const c=document.createElement('canvas')
  c.width=width;c.height=height
  const ctx=c.getContext('2d'),out=ctx.createImageData(width,height)
  // Smooth falloff with a flat derivative at both ends and no crop or scaling.
  for(let y=0,k=3;y<height;y++)for(let x=0;x<width;x++,k+=4){
-   const d=edgeDistance((x+.5)/160,(y+.5)/160,width/160,height/160)
-   const a=clamp((d-.002)/.096,0,1)
+   const d=edgeDistance((x+.5)/160,(y+.5)/160,width/160,height/160,.108*softness)
+   const a=clamp((d/softness-.002)/.096,0,1)
    out.data[k]=255*a*a*(3-2*a)
  }
  ctx.putImageData(out,0,0)
@@ -27,17 +27,41 @@ function windowMask(w,h){
 }
 function fitWindow(el,w,h){
  if(w<2||h<2)return
+ if(el.parentElement.classList.contains('g-picture')||el.closest('#lightbox.artFull')){
+   fitCover(el,w,h)
+   return
+ }
  el.style.setProperty('--window',windowMask(w,h))
  el.parentElement.style.setProperty('--short',Math.min(w,h)+'px')
 }
 const artSize=new ResizeObserver(entries=>{
  for(const {target,contentRect:{width,height}} of entries)fitWindow(target,width,height)
 })
+// Social formats share one object-fit:contain box. Keep the halo on the
+// actual print, even on the tall Story and the wide header.
+function fitCover(img,w,h){
+ if(!img.naturalWidth||!w||!h)return
+ const holder=img.parentElement,scale=Math.min(w/img.naturalWidth,h/img.naturalHeight)
+ const width=img.naturalWidth*scale,height=img.naturalHeight*scale
+ holder.style.setProperty('--art-width',width+'px')
+ holder.style.setProperty('--art-height',height+'px')
+ holder.style.setProperty('--short',Math.min(width,height)+'px')
+ if(holder.classList.contains('g-picture')){
+   // Allow for the type that runs almost to the edge of the tour posters.
+   const softness=holder.closest('.cb-pages') ? .16 : holder.dataset.art<2 ? .72 : .32
+   img.style.setProperty('--window',windowMask(width,height,softness))
+ }
+}
 function setExhibit(image){
  // Project-relative paths only. Allow the original lazy image to load first.
- const spill=()=>image.parentElement?.style.setProperty('--image','url("'+image.src+'")')
+ const spill=()=>{
+   if(!image.isConnected||!image.naturalWidth)return
+   // Reuse the browser's selected srcset asset, including on retina displays.
+   image.parentElement.style.setProperty('--image','url("'+(image.currentSrc||image.src)+'")')
+   if(image.closest('.g-picture,#lightbox.artFull'))fitCover(image,image.clientWidth,image.clientHeight)
+ }
+ image.onload=spill
  if(image.complete&&image.naturalWidth)spill()
- else image.onload=spill
 }
 function prepareArt(){
  artSize.disconnect()

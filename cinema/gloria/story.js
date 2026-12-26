@@ -47,6 +47,7 @@ function queueStory(){
  if(!story.hidden&&!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;storyNavState()})
 }
 story.addEventListener('scroll',queueStory,{passive:true})
+story.addEventListener('blur',()=>story.classList.remove('entering'))
 window.addEventListener('resize',queueStory)
 document.addEventListener('visibilitychange',()=>{if(!story.hidden)updatePiece()})
 dialog.addEventListener('close',queueStory)
@@ -76,6 +77,7 @@ function openStory(p){
  storyNav.innerHTML=tour?cityChapters:gloriaChapters
  story.replaceChildren($(tour?'#europeTemplate':'#gloriaTemplate').content.cloneNode(true))
  story.scrollTop=0
+ story.classList.add('entering')
  story.focus({preventScroll:true})
  $('#g-next strong').textContent=follow(1)[1]
  $('#g-next').onclick=()=>navigate(1)
@@ -86,12 +88,18 @@ function openStory(p){
  artSize.disconnect()
  artSize.observe($('#frame .aperture'))
  for(const poster of story.querySelectorAll('.g-poster img'))artSize.observe(poster)
+ for(const image of story.querySelectorAll('.g-picture img')){
+   artSize.observe(image)
+   setExhibit(image)
+ }
+ artSize.observe(artPhoto)
  if(!reduce.matches)story.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:325,easing:'cubic-bezier(.23,1,.32,1)'})
 }
 function endStory(){
  if(story.hidden)return
  if(dialog.open)dialog.close()
  dialog.classList.remove('artFull','inspection');$('#zoomArt').hidden=true
+ artSize.disconnect()
  if(full())toggleFull()
  clearPlayer()
  $('#screenSpace').prepend(frame)

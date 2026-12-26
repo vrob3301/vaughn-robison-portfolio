@@ -112,7 +112,7 @@ function picture(i){
  photoIndex=(i+shots.length)%shots.length;let image=shots[photoIndex]
  fitArt()
  $('#lightbox img').src=image.photo;$('#lightbox img').alt=image.caption||active[1]
- if(story.hidden)setExhibit($('#lightbox img'))
+ setExhibit($('#lightbox img'))
  $('#lightbox figcaption').textContent=image.caption||''
  $('#less').hidden=$('#more').hidden=shots.length<2
  if(!dialog.open)dialog.showModal()
