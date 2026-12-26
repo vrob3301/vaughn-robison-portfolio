@@ -1,5 +1,9 @@
-// Optical edge profile shared with the carousel. Cache by shape, independent
-// of device pixel ratio. Only the opacity mask is rasterized, never the movie.
+// Signed distance in units of the shorter side. The glow and the picture
+// follow the same rounded contour, even when switching aspect ratios.
+function edgeDistance(x,y,w,h){
+ const r=.108,dx=Math.abs(x-w/2)-w/2+r,dy=Math.abs(y-h/2)-h/2+r
+ return r-Math.hypot(Math.max(0,dx),Math.max(0,dy))-Math.min(0,Math.max(dx,dy))
+}
 const masks=new Map()
 function windowMask(w,h){
  const aspect=Math.min(6,Math.max(1/6,w/h))
@@ -9,18 +13,12 @@ function windowMask(w,h){
  const c=document.createElement('canvas')
  c.width=width;c.height=height
  const ctx=c.getContext('2d'),out=ctx.createImageData(width,height)
- // Gently taper the frame inside the original picture. No zoom or crop.
- const sigma=3.22+.68*Math.min(1,(Math.max(aspect,1/aspect)-1)*1.8), inset=1.94*sigma
- function axis(length){
-   return Array.from({length},(_,i)=>{
-     const z=(Math.min(i,length-1-i)-inset)/sigma
-     const a=.5+.5*Math.tanh(.79788456*z*(1+.044715*z*z))
-     return {alpha:Math.max(0,(a-.026)/.974),corner:Math.exp(-.22*z*z)}
-   })
+ // Smooth falloff with a flat derivative at both ends and no crop or scaling.
+ for(let y=0,k=3;y<height;y++)for(let x=0;x<width;x++,k+=4){
+   const d=edgeDistance((x+.5)/160,(y+.5)/160,width/160,height/160)
+   const a=clamp((d-.002)/.096,0,1)
+   out.data[k]=255*a*a*(3-2*a)
  }
- const x=axis(width),y=axis(height)
- for(let j=0,k=3;j<height;j++)for(let i=0;i<width;i++,k+=4)
-    out.data[k]=255*x[i].alpha*y[j].alpha*(1-.37*x[i].corner*y[j].corner)
  ctx.putImageData(out,0,0)
  const url='url("'+c.toDataURL()+'")'
  if(masks.size>48)masks.delete(masks.keys().next().value)
@@ -50,19 +48,42 @@ function prepareArt(){
    setExhibit(img)
  }
 }
-// Extend the outside 4% of each side into a low-res light field.
-// A blue backdrop with a red subject should cast blue, without a red border.
-const sample=document.createElement('canvas')
-sample.width=sample.height=64
-const colors=sample.getContext('2d',{alpha:false})
+// Render the spill with transparent pixels all the way out to the perimeter.
+// A variable blur on an opaque video layer can expose the layer's bounds in Safari.
+const tint=document.createElement('canvas'),falloff=document.createElement('canvas')
+const colors=tint.getContext('2d',{alpha:false})
+const feather=falloff.getContext('2d')
 function paintSpill(video,ctx,instant){
- colors.drawImage(video,0,0,64,64)
- ctx.globalAlpha=instant?1:.61
- // Each stretch is drawn once, with no overlap on animated frames.
- const a=[[1,2,0,13],[3,58,13,38],[61,2,51,13]]
- for(const [x,w,dx,dw] of a)for(const [y,h,dy,dh] of a)
-   ctx.drawImage(sample,x,y,w,h,dx,dy,dw,dh)
- ctx.globalAlpha=1
+ const aspect=video.videoWidth/video.videoHeight
+ if(!Number.isFinite(aspect)||!aspect)return
+ const w=Math.round(100*Math.max(1,aspect)),h=Math.round(100*Math.max(1,1/aspect))
+ const pad=36,W=w+2*pad,H=h+2*pad
+ if(falloff.width!==W||falloff.height!==H){
+   ctx.canvas.width=falloff.width=W;ctx.canvas.height=falloff.height=H
+   tint.width=Math.round(w/10);tint.height=Math.round(h/10)
+   const alpha=feather.createImageData(W,H)
+   for(let y=0,k=3;y<H;y++)for(let x=0;x<W;x++,k+=4){
+     const d=edgeDistance((x+.5-pad)/100,(y+.5-pad)/100,w/100,h/100)
+     const t=Math.max(0,.067-d)
+     alpha.data[k]=255*(.63*Math.exp(-t*t/.012)+.37*Math.exp(-t*t/.045))
+   }
+   feather.putImageData(alpha,0,0)
+   instant=true
+ }
+ // Downsample once and diffuse the outer colors. Blend successive samples
+ // here, before applying the falloff, to avoid flicker on short cuts.
+ colors.globalAlpha=instant?1:.43
+ colors.imageSmoothingQuality='high'
+ colors.drawImage(video,0,0,tint.width,tint.height)
+ ctx.clearRect(0,0,W,H)
+ // Extend the outer texels so that bright subjects don't color the opposite edge.
+ const strips=(pixels,size)=>[[0,1,0,pad],[0,pixels,pad,size],[pixels-1,1,pad+size,pad]]
+ const rows=strips(tint.height,h)
+ for(const [x,sw,left,dw] of strips(tint.width,w))for(const [y,sh,top,dh] of rows)
+   ctx.drawImage(tint,x,y,sw,sh,left,top,dw,dh)
+ ctx.globalCompositeOperation='destination-in'
+ ctx.drawImage(falloff,0,0)
+ ctx.globalCompositeOperation='source-over'
 }
 function pressCredit(ctx){
  const {png,width}=pressMarks[ctx.sourceLabel]

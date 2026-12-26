@@ -157,7 +157,7 @@
       "cover": "/art/yeezy-stem-player.jpg",
       "local": [
         "Device study",
-        1.0,
+        1,
         true,
         15.07
       ]
@@ -303,13 +303,19 @@
       "role": "Director · Producer",
       "cover": "/art/abel-paul-george.jpg",
       "gallery": [],
-      "local": [
-        "Campaign stills",
-        1.7777777777777777,
-        false,
-        18.0
-      ],
-      "original": "https://vimeo.com/1171404959"
+      "original": "https://vimeo.com/1171404959",
+      "featureLabel": "campaign film",
+      "extra": {
+        "label": "Stills",
+        "cut": [
+          "Campaign stills",
+          1.7777777777777777,
+          false,
+          18
+        ],
+        "src": "/films/abel-paul-george.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [
@@ -330,13 +336,19 @@
       "role": "Producer",
       "cover": "/art/pepsi-just-don.jpg",
       "gallery": [],
-      "local": [
-        "Campaign stills",
-        1.7777777777777777,
-        false,
-        7.17
-      ],
-      "original": "https://vimeo.com/1171401895"
+      "original": "https://vimeo.com/1171401895",
+      "featureLabel": "campaign film",
+      "extra": {
+        "label": "Stills",
+        "cut": [
+          "Campaign stills",
+          1.7777777777777777,
+          false,
+          7.17
+        ],
+        "src": "/films/pepsi-just-don.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [
@@ -393,13 +405,19 @@
         }
       ],
       "cover": "/art/stars-out.jpg",
-      "local": [
-        "Music video excerpt",
-        1.7777777777777777,
-        true,
-        27.63
-      ],
-      "original": "https://www.youtube.com/watch?v=ywSYgBVkocM"
+      "original": "https://www.youtube.com/watch?v=ywSYgBVkocM",
+      "featureLabel": "music video",
+      "extra": {
+        "label": "Excerpt",
+        "cut": [
+          "Music video excerpt",
+          1.7777777777777777,
+          true,
+          27.63
+        ],
+        "src": "/films/stars-out.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [
@@ -446,13 +464,19 @@
       "role": "Producer · Editor",
       "cover": "/art/just-a-drop.jpg",
       "gallery": [],
-      "local": [
-        "Live at Ramova",
-        1.7777777777777777,
-        true,
-        32.51
-      ],
-      "original": "https://www.youtube.com/watch?v=FqofHYrDqMU"
+      "original": "https://www.youtube.com/watch?v=FqofHYrDqMU",
+      "featureLabel": "music video",
+      "extra": {
+        "label": "Live clip",
+        "cut": [
+          "Live at Ramova",
+          1.7777777777777777,
+          true,
+          32.51
+        ],
+        "src": "/films/just-a-drop.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [
@@ -500,13 +524,19 @@
       "role": "Camera Operator · Editor",
       "cover": "/art/yah-know.jpg",
       "gallery": [],
-      "local": [
-        "Handycam promo",
-        0.562962962962963,
-        true,
-        17.83
-      ],
-      "original": "https://www.youtube.com/watch?v=bcZsfqcBiog"
+      "original": "https://www.youtube.com/watch?v=bcZsfqcBiog",
+      "featureLabel": "music video",
+      "extra": {
+        "label": "Promo",
+        "cut": [
+          "Handycam promo",
+          0.562962962962963,
+          true,
+          17.83
+        ],
+        "src": "/films/yah-know.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [
@@ -534,13 +564,19 @@
         }
       ],
       "cover": "/art/bad-boys-2.jpg",
-      "local": [
-        "Music video excerpt",
-        1.7777777777777777,
-        true,
-        13.74
-      ],
-      "original": "https://www.youtube.com/watch?v=_uFMbBVPPWg"
+      "original": "https://www.youtube.com/watch?v=_uFMbBVPPWg",
+      "featureLabel": "music video",
+      "extra": {
+        "label": "Excerpt",
+        "cut": [
+          "Music video excerpt",
+          1.7777777777777777,
+          true,
+          13.74
+        ],
+        "src": "/films/bad-boys-2.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [
@@ -561,13 +597,19 @@
       "role": "Lead Producer",
       "cover": "/art/buried-alive.jpg",
       "gallery": [],
-      "local": [
-        "Music video excerpt",
-        1.7777777777777777,
-        true,
-        27.71
-      ],
-      "original": "https://www.youtube.com/watch?v=8BjfkpgbAEY"
+      "original": "https://www.youtube.com/watch?v=8BjfkpgbAEY",
+      "featureLabel": "music video",
+      "extra": {
+        "label": "Excerpt",
+        "cut": [
+          "Music video excerpt",
+          1.7777777777777777,
+          true,
+          27.71
+        ],
+        "src": "/films/buried-alive.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [
@@ -588,13 +630,19 @@
       "role": "Editor",
       "cover": "/art/highs-and-lows.jpg",
       "gallery": [],
-      "local": [
-        "Music video excerpt",
-        1.7777777777777777,
-        true,
-        29.95
-      ],
-      "original": "https://www.youtube.com/watch?v=uCEv2NMr46E"
+      "original": "https://www.youtube.com/watch?v=uCEv2NMr46E",
+      "featureLabel": "music video",
+      "extra": {
+        "label": "Excerpt",
+        "cut": [
+          "Music video excerpt",
+          1.7777777777777777,
+          true,
+          29.95
+        ],
+        "src": "/films/highs-and-lows.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [
@@ -616,13 +664,19 @@
       "role": "Camera Operator · Editor",
       "cover": "/art/hip-hop-nation.jpg",
       "gallery": [],
-      "local": [
-        "Concert excerpt",
-        1.0,
-        true,
-        40.87
-      ],
-      "original": "https://www.youtube.com/watch?v=zvVkUPhocEw"
+      "original": "https://www.youtube.com/watch?v=zvVkUPhocEw",
+      "featureLabel": "concert",
+      "extra": {
+        "label": "Excerpt",
+        "cut": [
+          "Concert excerpt",
+          1,
+          true,
+          40.87
+        ],
+        "src": "/films/hip-hop-nation.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [
@@ -644,13 +698,19 @@
       "role": "Lead Producer",
       "cover": "/art/together-live.jpg",
       "gallery": [],
-      "local": [
-        "Camera study",
-        1.7777777777777777,
-        false,
-        10.67
-      ],
-      "original": "https://www.youtube.com/watch?v=bSYYrydVXBs"
+      "original": "https://www.youtube.com/watch?v=bSYYrydVXBs",
+      "featureLabel": "performance",
+      "extra": {
+        "label": "Study",
+        "cut": [
+          "Camera study",
+          1.7777777777777777,
+          false,
+          10.67
+        ],
+        "src": "/films/together-live.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [
@@ -738,13 +798,19 @@
       },
       "cover": "/art/donda-sessions.jpg",
       "gallery": [],
-      "local": [
-        "Episode trailer",
-        0.562962962962963,
-        true,
-        19.33
-      ],
-      "original": "https://www.youtube.com/watch?v=jVRz5KWyqcA"
+      "original": "https://www.youtube.com/watch?v=jVRz5KWyqcA",
+      "featureLabel": "episode",
+      "extra": {
+        "label": "Trailer",
+        "cut": [
+          "Episode trailer",
+          0.562962962962963,
+          true,
+          19.33
+        ],
+        "src": "/films/donda-sessions.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [
@@ -765,13 +831,19 @@
       "role": "Lead Camera Operator · Editor",
       "cover": "/art/together.jpg",
       "gallery": [],
-      "local": [
-        "Music video excerpt",
-        1.7777777777777777,
-        true,
-        31.91
-      ],
-      "original": "https://www.youtube.com/watch?v=ZVwTX6WP-MM"
+      "original": "https://www.youtube.com/watch?v=ZVwTX6WP-MM",
+      "featureLabel": "music video",
+      "extra": {
+        "label": "Excerpt",
+        "cut": [
+          "Music video excerpt",
+          1.7777777777777777,
+          true,
+          31.91
+        ],
+        "src": "/films/together.mp4"
+      },
+      "hoverPreview": true
     }
   ],
   [

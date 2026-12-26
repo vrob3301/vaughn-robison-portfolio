@@ -39,3 +39,16 @@
  #label{width:72vw}
 }
 @media(max-width:380px){#detail{font-size:12px}}
+
+/* Secondary cuts use the same screen and transport as the featured film. */
+#dock #swapCut{justify-self:end;font-size:13px}
+#moreCut{margin:12px 0 2px;padding:0 17px;min-height:42px;font-size:14px;border-radius:28px;border:1px solid var(--line);background:#8d817711}
+:is(#swapCut,#moreCut) time{font-size:.9em;color:var(--softer);font-variant-numeric:tabular-nums}
+:is(#swapCut,#moreCut):not(.returning) .backMain,:is(#swapCut,#moreCut).returning :is(time,.playExtra){display:none}
+#moreCut:hover{background:#8883}
+#swapCut:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:740px){
+ #dock #swapCut{font-size:12px;gap:5px}
+ #moreCut{margin-top:4px;font-size:13px}
+}
+@media(max-width:370px){#swapCut time{display:none}}

@@ -1,6 +1,11 @@
 /* Mask only the picture. Buttons, focus rings and the surrounding light stay separate. */
 #frame{background:transparent;box-shadow:none;border-radius:0;--short:360px}
-.aperture{position:absolute;inset:0;isolation:isolate;overflow:hidden}
+#frame .aperture{position:absolute;inset:0;z-index:1;overflow:visible}
+#frame .poster,#frame #player{background:transparent}
+#frame:has(#player.ready) .poster{opacity:0}
+#frame .poster{transition:opacity .25s ease}
+#frame>.spill,#frame #reflection{z-index:0;pointer-events:none}
+#frame #still{z-index:1}
 .aperture,#galleryItems .exhibit img,#lightbox .exhibit img{
   -webkit-mask:var(--window,none) center / 100% 100% no-repeat;
   mask:var(--window,none) center / 100% 100% no-repeat;
@@ -15,13 +20,13 @@
 .dark #frame>.spill{opacity:.31}
 #frame:has(#reflection.on)>.spill{opacity:0}
 #frame #reflection{
-  --pad:calc(var(--short)*.023);
+  --pad:calc(var(--short)*.36);
   inset:calc(-1 * var(--pad));width:calc(100% + 2 * var(--pad));height:calc(100% + 2 * var(--pad));
-  filter:blur(clamp(15px,calc(var(--short)*.079),82px)) saturate(1.46) brightness(1.11);
-  transition:opacity .35s ease
+  filter:blur(clamp(4px,calc(var(--short)*.032),30px)) saturate(1.28);
+  transition:opacity .3s ease
 }
-#viewer #frame #reflection.on{opacity:.22}
-.dark #viewer #frame #reflection.on{opacity:.42}
+#viewer #frame #reflection.on{opacity:.18}
+.dark #viewer #frame #reflection.on{opacity:.33}
 .exhibit{display:block;position:relative;isolation:isolate;--short:180px}
 #lightbox .exhibit{width:max-content;margin:auto}
 .exhibit:before{

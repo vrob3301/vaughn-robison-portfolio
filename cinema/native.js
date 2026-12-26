@@ -1,7 +1,8 @@
 import {projection} from './scope.js'
 import {spring} from 'motion'
-const firstFilm=projects.findIndex(p=>!p[6].caseStudy)
-const pjs=[...projects.slice(0,firstFilm),...projects.slice(firstFilm+1),projects[firstFilm]]
+// Keep the archive order independent from the opening film.
+const lead=projects.find(p=>p[0]==='in-whose-name')
+const pjs=lead?[lead,...projects.filter(p=>p!==lead)]:projects
 const $=s=>document.querySelector(s),stage=$('#stage'),field=$('#field'),index=$('#all'),menu=$('#menu'),reduce=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)'),N=pjs.length,mod=n=>((n%N)+N)%N,clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),mix=(x,y,t)=>x+(y-x)*t,url=p=>'https://vaughn-robison.com/work/'+p[0]
 
 let w,h,phone,low,selection=-1,mode='front',raf=0,drag=null,skip=false

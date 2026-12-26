@@ -26,6 +26,10 @@ async function build(){
    m.stillRatio=width/height
   }
   const files=[p[5],m.cover,...m.gallery.map(shot=>shot.photo)]
+  if(m.extra){
+   if(!(m.original||m.local)||!m.extra.src.startsWith('/films/')||!m.extra.cut?.[3])throw Error('Invalid additional video for '+p[0])
+   files.push(m.extra.src)
+  }
   if(m.local)files.push('/films/'+p[0]+'.mp4')
   if(m.local||m.hoverPreview)files.push('/films/'+p[0]+'-preview.mp4')
   for(const f of files)if(!fs.existsSync(path.join(publicPath,f)))throw Error(f)

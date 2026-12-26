@@ -21,33 +21,22 @@
 #gloria h1 em{font-size:.88em;letter-spacing:-.052em}
 .g-intro h2{font-size:clamp(14px,1.12vw,20px);font-weight:400;color:var(--softer);margin:0 0 2.1em}
 #gloria p{font-size:clamp(15px,1.17vw,20px);letter-spacing:-.006em;line-height:1.57;margin:0 0 .95em;text-wrap:pretty;max-width:45ch}
-#gloria .g-watch{border-radius:28px;min-height:46px;border:1px solid var(--line);padding:0 19px;font-size:14px;display:inline-flex;align-items:center;gap:12px;transition:transform .24s var(--ease),background-color .24s;background:#8881}
-.g-watch svg{fill:currentColor;stroke:none}
-.g-watch span{font-size:12px;opacity:.74;font-variant-numeric:tabular-nums}
-.g-intro .g-watch{margin-top:14px}
 .g-chapter{border-top:1px solid var(--line);padding:clamp(38px,7dvh,90px) 0 var(--spread);scroll-margin-top:2px}
 .g-heading{display:grid;grid-template-columns:50% 1fr;gap:8%;align-items:end;margin-bottom:clamp(24px,4.2vh,58px)}
 #gloria .g-heading p{margin-bottom:0;color:var(--softer);font-size:clamp(15px,1.1vw,19px)}
 .g-heading h2{font:400 clamp(37px,3.8vw,72px)/1.02 "Times New Roman",serif;letter-spacing:-.045em;margin:.28em 0 0;text-wrap:balance}
 .g-screen{position:relative;isolation:isolate;margin:auto;width:100%}
-.g-screen .g-poster{cursor:pointer;position:absolute;inset:0;height:100%}
+.g-screen .g-poster{cursor:default;pointer-events:none;position:absolute;inset:0;height:100%}
 .g-screen .g-poster img{height:100%}
 .g-road{aspect-ratio:16/9;max-width:calc(var(--flow) * 1.62)}
 .g-motion{aspect-ratio:9/16}
 .g-screen #frame{width:100%;max-width:none;aspect-ratio:inherit;position:absolute;inset:0}
-.g-screen .aperture{-webkit-mask:none;mask:none}
+.g-screen .g-poster img{-webkit-mask:var(--window,none) center / 100% 100% no-repeat;mask:var(--window,none) center / 100% 100% no-repeat}
 .g-screen #frame .poster{object-fit:contain}
-.g-screen .g-poster .g-watch{position:absolute;bottom:clamp(16px,3.1vh,36px);left:50%;transform:translateX(-50%);white-space:nowrap}
-#gloria .g-screen .g-watch{color:white;border:1px solid #ffffff40;background:#0e101652;box-shadow:0 4px 17px #0002;backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35)}
 @media(hover:hover){
- #gloria .g-intro .g-watch:hover{background:#8882;transform:translateY(-2px)}
- #gloria .g-poster:hover .g-watch{background:#1a253d85;transform:translate(-50%,-2px)}
  #gloria a:hover,.g-larger:hover,.g-editions button:hover{text-decoration:underline;text-underline-offset:5px}
 }
 .g-pair{display:grid;grid-template-columns:1fr .5625fr;align-items:center;gap:3%;max-width:calc(var(--flow) * 1.4);margin:auto}
-.g-motion #frame:not(:fullscreen):not(.wide) #controls,.g-road #frame:not(:fullscreen):not(.wide) #controls{width:min(480px,92%)}
-.g-motion #frame:not(:fullscreen):not(.wide) #controls{gap:5px;padding-inline:6px;height:44px}
-.g-motion #frame:not(:fullscreen):not(.wide) :is(#remaining,#elapsed){display:none}
 .g-notes{display:grid;grid-template-columns:60% 1fr;gap:6.5%;align-items:center}
 .g-notes dl{margin:0;padding-bottom:24px}
 .g-notes dl div+div{margin-top:1.55em}
@@ -103,7 +92,7 @@
  #viewer.feature #source{display:none}
  #viewer.feature #dock{grid-template-columns:1fr auto;bottom:max(7px,env(safe-area-inset-bottom))}
  #viewer.feature #back{font-size:12px;gap:5px}
- .g-pair{display:flex;flex-direction:column;gap:24px}
+ .g-pair{display:flex;flex-direction:column;gap:max(7dvh,calc(var(--flow) * .5 - (100vw - 2 * var(--p)) * .8889 + 8px))}
  .g-motion{max-width:calc(var(--flow) * .52)}
  #g-board:not([data-art="3"]) img{height:53dvh}
  #lightbox.artFull[open]{grid-template-columns:6vw 1fr 6vw}
@@ -121,7 +110,6 @@
  #viewer.feature{--top:55px;--bottom:54px}
  #viewer.feature #dock{bottom:3px}
  .g-start{min-height:0}
- .g-motion #frame:not(:fullscreen):not(.wide) #controls{width:min(285px,82vw)}
 }
 @media(max-width:380px){.g-editions{gap:0 8px;font-size:12px}.feature #gloriaNav{font-size:11px;gap:9px}#viewer.feature #back span{display:none}}
 /* Don't let a focused transport scroll the page behind the reader. */
@@ -136,3 +124,23 @@
  #gloriaNav{max-width:100%}
 }
 @media(max-width:360px){#ticks button{width:2.8px}}
+
+/* Keep only the scrubber and any available sound control over inline media. */
+#viewer:is(.feature,.read) #frame:not(.wide):not(:fullscreen) #controls :is(#play,#expand,#sound:disabled){display:none}
+#viewer:is(.feature,.read) #frame:not(.wide):not(:fullscreen) #controls{
+  height:40px;padding-inline:16px;gap:10px;
+}
+#viewer:is(.feature,.read) #frame:not(.wide):not(:fullscreen) #controls:has(#sound:enabled){padding-right:5px}
+#viewer.feature .g-screen #frame:not(.wide):not(:fullscreen) #controls{
+  width:min(380px,85%);bottom:clamp(14px,4%,32px)
+}
+#controls #level{display:none}
+#viewer.read #frame:not(.wide):not(:fullscreen) #controls #level:not([hidden]){
+ display:block;flex:0 0 clamp(42px,5vw,72px);margin:0 10px 0 -6px;
+}
+#viewer.feature .g-screen:has(#reflection.on):before{opacity:0}
+#viewer.feature .g-screen:before{transition:opacity .3s ease}
+#viewer.feature #player video{cursor:default}
+@media(max-width:740px){
+ #viewer:is(.feature,.read) #frame:not(.wide):not(:fullscreen) #controls{height:36px;padding-inline:12px;gap:7px}
+}

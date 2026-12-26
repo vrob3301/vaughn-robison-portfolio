@@ -1,6 +1,7 @@
 const controls=$('#controls'),playBtn=$('#play'),sound=$('#sound'),expand=$('#expand'),seek=$('#scrub'),glow=$('#reflection')
-const light=glow.getContext('2d',{alpha:false})
-let current=null,muted=false,idleTimer,glowTimer,held=false,wasRunning=false,lastTouch=0
+const light=glow.getContext('2d',{alpha:true})
+const level=$('#level')
+let current=null,muted=false,volume=1,idleTimer,glowTimer,held=false,wasRunning=false,lastTouch=0
 const full=()=>document.fullscreenElement===frame||document.webkitFullscreenElement===frame||frame.classList.contains('wide')
 const timeCode=secs=>{const n=Math.max(0,Math.floor(secs||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
 function describe(btn,name){btn.title=name;btn.setAttribute('aria-label',name)}
@@ -28,7 +29,10 @@ function refreshControls(){
  controls.dataset.state=v.ended?'ended':v.paused?'paused':'playing'
  controls.classList.toggle('muted',v.muted||!v.volume)
  describe(playBtn,v.ended?'Replay':v.paused?'Play':'Pause')
- describe(sound,sound.disabled?'No audio track':v.muted?'Unmute':'Mute')
+ describe(sound,sound.disabled?'No audio track':v.muted||!v.volume?'Unmute':'Mute')
+ level.value=v.muted?0:v.volume
+ level.style.setProperty('--progress',Number(level.value)*100+'%')
+ level.setAttribute('aria-valuetext',Math.round(Number(level.value)*100)+'%')
  describe(expand,full()?'Exit fullscreen':'Enter fullscreen')
  controls.classList.toggle('fullscreen',full())
  progress();awaken()
@@ -65,7 +69,10 @@ function playPause(){
 }
 function toggleSound(){
  if(!current||sound.disabled)return
- muted=current.muted=!current.muted
+ if(!current.volume&&!level.hidden){
+   current.volume=volume||1
+   muted=current.muted=false
+ }else muted=current.muted=!current.muted
  refreshControls()
 }
 async function toggleFull(){
@@ -81,8 +88,9 @@ async function toggleFull(){
  refreshControls()
 }
 function playerKeys(e){
- if(!current)return false
+ if(!current||(viewer.classList.contains('feature')&&!visiblePiece))return false
  const k=e.key.toLowerCase()
+ if(e.target===level&&k.startsWith('arrow'))return false
  if(k==='escape'&&full()){e.preventDefault();toggleFull();return true}
  if(k==='m')toggleSound()
  else if(k==='f')toggleFull()
@@ -101,14 +109,24 @@ function player(p,key,options={}){
  if(options.poster)v.poster=options.poster
  if(options.position>0)v.addEventListener('loadedmetadata',()=>{if(current===v)v.currentTime=Math.min(v.duration,options.position)},{once:true})
  v.controls=false;v.playsInline=true;v.preload='auto';v.disablePictureInPicture=true
- v.muted=muted||!cut[2]
+ v.loop=!!options.loop
+ v.defaultMuted=v.muted=muted||!cut[2]
+ if(options.loop&&!options.stop)v.autoplay=true
  v.setAttribute('aria-label',p[1]+' · '+cut[0])
  v.setAttribute('playsinline','')
  sound.disabled=!cut[2]
+ // On iOS the hardware buttons own volume. Don't show an inert slider.
+ level.hidden=true
+ if(cut[2]){
+   try{
+     v.volume=.5
+     if(v.volume===.5){v.volume=volume;level.hidden=false}
+   }catch{}
+ }
  controls.hidden=false
  media.append(v)
  v.addEventListener('loadeddata',()=>{if(current===v){media.classList.add('ready');drawLight()}})
- v.addEventListener('playing',()=>{if(current===v){media.classList.add('ready');stopLight();drawLight();glowTimer=setInterval(drawLight,210)}})
+ v.addEventListener('playing',()=>{if(current===v){media.classList.add('ready');stopLight();drawLight();glowTimer=setInterval(drawLight,125)}})
  for(let evt of ['loadedmetadata','durationchange','play','playing','pause','ended','volumechange'])v.addEventListener(evt,()=>{
    if(v!==current)return
    if(v.paused){stopLight();drawLight()}
@@ -136,6 +154,14 @@ media.onclick=e=>{
 viewer.addEventListener('pointermove',e=>{if(current&&e.pointerType!=='touch')awaken()})
 controls.addEventListener('focusin',awaken)
 controls.addEventListener('focusout',awaken)
+level.oninput=()=>{
+ if(!current||level.hidden)return
+ const value=Number(level.value)
+ if(value>0)volume=value
+ current.volume=value
+ current.muted=muted=!value
+ refreshControls()
+}
 seek.onpointerdown=e=>{
  if(!current)return
  held=true;wasRunning=!current.paused

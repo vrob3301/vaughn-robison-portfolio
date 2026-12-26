@@ -1,4 +1,5 @@
-// The feature borrows the existing cinema frame. Only the selected film loads.
+// Only the animation in view borrows the site player. Scrolling never moves
+// focus or the page, and returning to a section restores its playhead.
 const story=$('#gloria'),storyNav=$('#gloriaNav'),portraitRoad=matchMedia('(max-width: 760px) and (orientation: portrait)')
 const artVersions=[
  ['cover',3000,'Original cover'],['credits',3000,'Cover with artist credits'],
@@ -21,17 +22,47 @@ function storyNavState(){
    if(item.dataset.to===(last?storySections.at(-1)?.id:id))item.setAttribute('aria-current','location')
    else item.removeAttribute('aria-current')
  }
- if(currentPiece&&current&&!current.paused&&!full()){
-   const box=frame.getBoundingClientRect(),screen=story.getBoundingClientRect()
-   if(box.bottom<=screen.top+10||box.top>=screen.bottom-10)current.pause()
- }
+ updatePiece()
 }
-story.addEventListener('scroll',storyNavState,{passive:true})
+let visiblePiece='',pieceTimes={},scrollFrame=0
+function updatePiece(){
+ if(story.hidden||full()||!biography.hidden)return
+ const bounds=story.getBoundingClientRect()
+ let kind='',best=0
+ if(!document.hidden&&!dialog.open){
+   for(const slot of story.querySelectorAll('.g-screen')){
+     const rect=slot.getBoundingClientRect()
+     const amount=(Math.min(rect.bottom,bounds.bottom)-Math.max(rect.top,bounds.top))/Math.min(bounds.height,rect.height)
+     const key=slot.classList.contains('g-motion')?'motion':'road'
+     if(amount>best&&amount>=(visiblePiece===key ? .18 : .42)){best=amount;kind=key}
+   }
+ }
+ if(visiblePiece===kind)return
+ visiblePiece=kind
+ if(!kind){current?.pause();return}
+ if(currentPiece!==kind||!current)runPiece(kind)
+ else if(!reduce.matches)resume(current)
+}
+function queueStory(){
+ if(!story.hidden&&!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;storyNavState()})
+}
+story.addEventListener('scroll',queueStory,{passive:true})
+window.addEventListener('resize',queueStory)
+document.addEventListener('visibilitychange',()=>{if(!story.hidden)updatePiece()})
+dialog.addEventListener('close',queueStory)
+reduce.addEventListener('change',()=>{
+ if(story.hidden||!visiblePiece||!current)return
+ if(reduce.matches)current.pause()
+ else resume(current)
+})
 storyNav.onclick=e=>{
  const target=e.target.closest('[data-to]')
  if(!target)return
- if(target.dataset.to==='g-cover')story.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'})
- else $('#'+target.dataset.to).scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'})
+ const id=target.dataset.to,behavior=reduce.matches?'instant':'smooth'
+ const slot=$('#'+id)?.querySelector('.g-screen')
+ if(id==='g-cover')story.scrollTo({top:0,behavior})
+ else if(slot)slot.scrollIntoView({behavior,block:'center'})
+ else $('#'+id).scrollIntoView({behavior,block:'start'})
 }
 function openStory(p){
  clearPlayer()
@@ -53,6 +84,8 @@ function openStory(p){
  shots=tour?tourVersions:artVersions
  dialog.classList.add('artFull')
  artSize.disconnect()
+ artSize.observe($('#frame .aperture'))
+ for(const poster of story.querySelectorAll('.g-poster img'))artSize.observe(poster)
  if(!reduce.matches)story.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:325,easing:'cubic-bezier(.23,1,.32,1)'})
 }
 function endStory(){
@@ -64,11 +97,14 @@ function endStory(){
  $('#screenSpace').prepend(frame)
  viewer.classList.remove('feature')
  story.hidden=true;story.replaceChildren()
- storySections=[];currentPiece=''
+ storySections=[];currentPiece=visiblePiece='';pieceTimes={}
+ cancelAnimationFrame(scrollFrame);scrollFrame=0
 }
 function runPiece(kind,changing=false){
  if(story.hidden)return
- const position=changing&&current?current.currentTime:0,stop=changing&&current?.paused
+ if(current&&currentPiece)pieceTimes[currentPiece]=current.currentTime
+ const position=pieceTimes[kind]||0
+ const stop=visiblePiece!==kind||reduce.matches||(changing&&current?.paused)
  const wide=kind==='road'&&!portraitRoad.matches
  const stem=kind==='motion'?'motion':wide?'road':'road-mobile'
  const slot=$('.g-'+kind)
@@ -80,19 +116,13 @@ function runPiece(kind,changing=false){
  $('#still').hidden=watch.hidden=true
  const title=kind==='road'?'The Road to Bethlehem':'Animated cover'
  const cut=[title,wide?16/9:9/16,false,kind==='road'?23:8]
- player(['gloria-'+stem,title,null,null,null,null,{local:cut}],++seq,{stop,position,poster})
- if(!changing){
-   const top=slot.getBoundingClientRect().top-story.getBoundingClientRect().top+story.scrollTop
-   story.scrollTo({top:top-(story.clientHeight-slot.offsetHeight)/2,behavior:'instant'})
-   if(document.activeElement===document.body&&document.body.matches(':focus-visible'))playBtn.focus({preventScroll:true})
- }
+ player(['gloria-'+stem,title,null,null,null,null,{local:cut}],++seq,{stop,position,poster,loop:true})
 }
 portraitRoad.addEventListener('change',()=>{if(!story.hidden&&currentPiece==='road')runPiece('road',true)})
 story.onclick=e=>{
  const btn=e.target.closest('button')
  if(!btn)return
- if(btn.dataset.film){runPiece(btn.dataset.film);return}
- if(btn.dataset.art){current?.pause();picture(Number(btn.dataset.art));return}
+ if(btn.dataset.art){picture(Number(btn.dataset.art));updatePiece();return}
  if(btn.dataset.format){
    const id=btn.dataset.format,art=artVersions[id],el=$('#g-board'),img=el.querySelector('img')
    el.dataset.art=$('#g-enlarge').dataset.art=id

@@ -66,7 +66,7 @@ function screen(p,origin,fromIndex=false,instant=false,viaHistory=false,preserve
  viewer.getBoundingClientRect();viewer.classList.add('reveal')
  if(!change)slide(fromIndex?null:origin,instant)
  else if(!reduce.matches&&!instant)frame.animate([{opacity:.28,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:230,easing:'cubic-bezier(.23,1,.32,1)'})
- player(p,key)
+ playSelection(p,key)
  if(!change&&!viaHistory)$('#back').focus({preventScroll:true})
 }
 function navigate(k){let n=follow(k);if(!libraryMode)pick(pjs.indexOf(n),true);screen(n,null,libraryMode,false,false,true)}
@@ -129,4 +129,4 @@ window.addEventListener('popstate',syncLocation)
 window.addEventListener('hashchange',syncLocation)
 window.addEventListener('resize',sizeScreen)
 window.addEventListener('pagehide',clearPlayer)
-window.addEventListener('pageshow',e=>{if(e.persisted&&active){if(active[6].caseStudy)openStory(active);else player(active,++seq)}})
+window.addEventListener('pageshow',e=>{if(e.persisted&&active){if(active[6].caseStudy)openStory(active);else playSelection(active,++seq)}})
