@@ -245,6 +245,14 @@ export const projects: Project[] = [
   },
 
   {
+    id: 'on-set-with-chance-and-wayne',
+    title: 'On set with Chance and Wayne',
+    subtitle: '',
+    body: [],
+    thumbnail: '/art/on-set-with-chance-and-wayne.jpg',
+  },
+
+  {
     id: 'wraith',
     title: "Wraith",
     subtitle: "Vic Mensa & Chance the Rapper · Music video",

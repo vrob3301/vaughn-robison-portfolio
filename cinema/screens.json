@@ -546,6 +546,21 @@
     }
   ],
   [
+    "on-set-with-chance-and-wayne",
+    "On set with Chance and Wayne",
+    "Music",
+    "",
+    "",
+    "/art/on-set-with-chance-and-wayne.jpg",
+    {
+      "id": "on-set-with-chance-and-wayne",
+      "title": "On set with Chance and Wayne",
+      "carouselOnly": true,
+      "cover": "/art/on-set-with-chance-and-wayne.jpg",
+      "gallery": []
+    }
+  ],
+  [
     "wraith",
     "Wraith",
     "Music",
