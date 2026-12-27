@@ -50,3 +50,4 @@ next-env.d.ts
 /public/cinema-*.css
 /public/cinema-*.js
 /cinema/*.generated.*
+/public/art/ye-and-joe.jpg

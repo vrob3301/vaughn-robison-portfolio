@@ -31,13 +31,13 @@ function notes(on,instant=false){
 //__PLAYER__
 function details(p){
  const m=p[6],ctx=m.context
- const label=m.id==='yeezy-stem-player'?'Pop-up activation':m.subtitle
+ const label=m.subtitle
  const cut=m.local?.[0]
- const extra=cut&&!m.fileUrl&&!label.toLowerCase().split(' · ').includes(cut.toLowerCase())?' · '+cut:''
+ const extra=cut&&!m.fileUrl&&!m.additional&&cut!==label&&!label.toLowerCase().split(' · ').includes(cut.toLowerCase())?' · '+cut:''
  $('#info').innerHTML='<div class="kicker">'+esc(label+extra)+'</div><h1>'+esc(p[1])+'</h1><h2>'+esc(m.role)+'</h2>'+m.body.map(line=>'<p>'+esc(line)+'</p>').join('')+(ctx?pressCredit(ctx):'')+(m.link?'<a href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.linkLabel||'Visit New Bible Belt')+' ↗</a>':'')
  shots=m.gallery.slice()
  if(m.stillRatio||!videoOf(m)||m.id==='yeezy-stem-player')shots.unshift({photo:m.cover,caption:p[1]})
- $('#galleryItems').innerHTML=shots.length>0&&(shots.length>1||videoOf(m))?'<h3 class="kicker">'+esc(m.galleryLabel||'Project images')+'</h3><div>'+shots.map((obj,i)=>'<button data-img="'+i+'" aria-label="Enlarge image '+(i+1)+'"><span class="exhibit"><img loading="lazy" src="'+obj.photo+'" alt="'+esc(obj.caption||p[1]+' · '+(i+1))+'"></span></button>').join('')+'</div>':''
+ $('#galleryItems').innerHTML=shots.length>0&&(shots.length>1||videoOf(m))?'<h3 class="kicker">'+esc(m.galleryLabel||'Project images')+'</h3><div>'+shots.map((obj,i)=>m.id==='ye-and-joe'&&i===0?'':'<button data-img="'+i+'" aria-label="Enlarge image '+(i+1)+'"><span class="exhibit"><img loading="lazy" src="'+obj.photo+'" alt="'+esc(obj.caption||p[1]+' · '+(i+1))+'"></span></button>').join('')+'</div>':''
  let n=follow(1)
  $('#upnext').innerHTML='<button><span class="thumb"><span class="surface"><img src="'+n[5]+'" alt=""></span></span><span><span class="kicker">Next project</span><strong>'+esc(n[1])+'</strong></span><span>→</span></button>'
  setExhibit($('#upnext img'))

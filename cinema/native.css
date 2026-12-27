@@ -122,3 +122,12 @@ body.playing:has(#viewer.idle:not(.read)) header:not(:hover,:focus-within){opaci
  #head h1{margin-bottom:6px}
  .filters{justify-content:space-between;gap:0 4px;font-size:clamp(12px,3.65vw,14px)}
 }
+
+/* Keep the counter clear of both controls as projects are added. */
+@media(max-width:740px){
+ #ticks{max-width:calc(100vw - 252px)}
+ #ticks button{min-width:0}
+}
+@media(max-width:360px){
+ #ticks{max-width:calc(100vw - 230px)}
+}

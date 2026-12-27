@@ -29,6 +29,7 @@ assembleFilm('hip-hop-nation')
 assembleFilm('black-star-line-festival')
 async function build(){
  const sharp=require('sharp')
+ await require('./reactions.cjs')(sharp,path.join(publicPath,'art'))
  for(const p of screens){
   const m=p[6]
   if(!m.local&&!m.original&&!m.caseStudy){
@@ -36,9 +37,9 @@ async function build(){
    m.stillRatio=width/height
   }
   const files=[p[5],m.cover,...m.gallery.map(shot=>shot.photo)]
-  if(m.extra){
-   if(!(m.original||m.local)||!m.extra.src.startsWith('/films/')||!m.extra.cut?.[3])throw Error('Invalid additional video for '+p[0])
-   files.push(m.extra.src)
+  for(const alt of [m.extra,m.additional].filter(Boolean)){
+   if(!(m.original||m.local)||!alt.src.startsWith('/films/')||!alt.cut?.[3])throw Error('Invalid additional video for '+p[0])
+   files.push(alt.src)
   }
   if(m.local)files.push('/films/'+p[0]+'.mp4')
   if(m.local||m.hoverPreview)files.push('/films/'+p[0]+'-preview.mp4')
@@ -51,9 +52,15 @@ async function build(){
  fs.unlinkSync(exportsFile)
  const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
  const coverage=publications.map(x=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'"><span>'+esc(x.outlet)+'</span><strong>'+esc(x.title)+'</strong><time>'+esc(x.date)+'</time></a>').join('')
+ const marks=JSON.parse(read('../data/brands.json')).map(brand=>{
+  if(!fs.existsSync(path.join(publicPath,brand.asset)))throw Error(brand.asset)
+  const label=esc(brand.name+' · '+brand.context)
+  const mark='<img src="'+esc(brand.asset)+'" loading="lazy" alt="'+esc(brand.name)+'" height="'+brand.height+'">'
+  return brand.href?'<a href="'+esc(brand.href)+'" title="'+label+'" aria-label="'+label+'">'+mark+'</a>':'<span title="'+label+'">'+mark+'</span>'
+ }).join('')
  const feature=read('gloria/story.html')+read('europe/story.html').replace('__ROLLING__',logos['Rolling Stone Italia'].png)
  const viewer=read('viewer.html').replace('__STORY__',()=>feature).replace('__CONTROLS__',()=>read('transport.html'))
- const shell=read('shell.html').replace('__PROJECT__',()=>viewer).replace('__BIO__',()=>read('about.html').replace('__COVERAGE__',()=>coverage)).replace('__TOTAL__',screens.length)
+ const shell=read('shell.html').replace('__PROJECT__',()=>viewer).replace('__BIO__',()=>read('about.html').replace('__MARKS__',()=>marks).replace('__COVERAGE__',()=>coverage)).replace('__TOTAL__',screens.length)
  const styles=['stage','viewer','native','originals','media-soft','gloria/story','europe/story','about','contact'].map(name=>read(name+'.css')).join('\n')+'\n#biography{--cross:url(/art/tau.png)}'
  const code=read('native.js').replace('//__VIEWER__',()=>read('viewer.js')+'\n'+read('gloria/story.js')+'\n'+read('about.js')).replace('//__PLAYER__',()=>read('media-soft.js')+'\n'+read('player.js')+'\n'+read('originals.js')).replace('//__PREVIEW__',()=>read('preview.js'))
  const bundle=esbuild.buildSync({stdin:{contents:'const projects='+JSON.stringify(screens)+';const pressMarks='+JSON.stringify(logos)+';\n'+code,resolveDir:__dirname},platform:'browser',target:'safari16',bundle:true,minify:true,write:false}).outputFiles[0].text

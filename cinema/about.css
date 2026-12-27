@@ -105,3 +105,14 @@ body.isBio :is(#gallery,#viewer,#all){visibility:hidden}
  .bioText section>p:first-child{margin-bottom:.7em}
  .profile-links{margin-top:8px}
 }
+
+#workMarks{margin-top:16px;font-size:14px;color:var(--softer)}
+#workMarks summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:36px;width:fit-content}
+#workMarks summary::-webkit-details-marker{display:none}
+#workMarks summary::after{content:"+"}
+#workMarks[open] summary::after{content:"−"}
+#workMarks div{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px;padding-top:16px}
+#workMarks :is(a,span){display:grid;place-items:center;height:48px}
+#workMarks img{object-fit:contain;max-width:66px;filter:brightness(0);opacity:.68}
+.dark #workMarks img{filter:brightness(0) invert(1)}
+#workMarks a:is(:hover,:focus-visible) img{opacity:1}

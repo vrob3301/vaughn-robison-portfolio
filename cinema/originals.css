@@ -48,3 +48,11 @@
  #dock #swapCut{font-size:12px;gap:5px}
 }
 @media(max-width:370px){#swapCut time{display:none}}
+/* The tour's recaps and performance share one screen. */
+#tourCuts{margin:26px 0 16px;border-top:1px solid var(--line)}
+#tourCuts button{display:flex;align-items:center;gap:10px;width:100%;min-height:47px;font-size:14px;color:var(--softer);border-bottom:1px solid var(--line)}
+#tourCuts button::before{content:"";width:6px;height:6px;border-radius:50%}
+#tourCuts button[aria-pressed=true]::before{background:currentColor}
+#tourCuts button:is([aria-pressed=true],:hover){color:var(--ink)}
+#tourCuts time{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+#viewer.read:has(#tourCuts:not([hidden])) #swapCut{visibility:hidden}

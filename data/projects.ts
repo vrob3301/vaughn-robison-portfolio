@@ -86,13 +86,12 @@ export const projects: Project[] = [
 
   {
     id: 'chance-the-rapper',
-    title: 'CHANCE THE RAPPER',
-    titleLine2: 'ACID RAP 10 ARENA TOUR',
-    subtitle: 'Acid Rap 10 Arena Tour Production',
+    title: "Acid Rap 10",
+    subtitle: "Chance the Rapper · Arena tour",
     body: [
-      "Ten years after Acid Rap, Chance the Rapper brought the mixtape back to audiences in Chicago, New York, and Los Angeles.",
-      "Assembled and led the visual-production team documenting the anniversary shows. The work preserved the live performances and the audience response as a new chapter in the project's history."
-],
+      "Ten years after Acid Rap, Chance the Rapper brought the mixtape back to audiences in Chicago, New York and Los Angeles. I put together and led the team that documented the three shows.",
+      "At the Forum in Los Angeles, we cut the night down to a 32-second recap. For “Paranoia,” we stayed with the performance for the entire song.",
+    ],
     role: "Visual Documentation Producer",
     context: {"text":"Original mixtape · Acid Rap ranked No. 12 in Pitchfork’s albums of 2013.","sourceLabel":"Pitchfork","sourceUrl":"https://pitchfork.com/features/lists-and-guides/9293-the-top-50-albums-of-2013/?page=6"},
     vimeoId: '1171402172',
@@ -101,12 +100,11 @@ export const projects: Project[] = [
 
   {
     id: 'abel-paul-george',
-    title: 'ABEL PAUL GEORGE',
-    subtitle: 'Merchandise Commercial Campaign',
+    title: "Yoroi Warrior",
+    subtitle: "Abel Paul George · Merchandise campaign",
     body: [
-      "A limited garment release unfolds across three films. For Abel Paul George and Enigma Curation, the campaign uses Serra Retreat's architecture and mountain setting to give the collection a contemplative visual language.",
-      "Directed and produced the series, using place and pacing to introduce the work."
-],
+      "I directed and produced three short films for Abel Paul George’s Yoroi Warrior collection. We filmed at Serra Retreat, framing the sculpted shoulders of the hoodies against the lines of the buildings and the mountains beyond.",
+    ],
     role: "Director · Producer",
     vimeoId: '1171404959',
     thumbnail: '/thumbnails/apg.jpg',
@@ -187,6 +185,20 @@ export const projects: Project[] = [
   },
 
   {
+    id: 'ye-and-joe',
+    title: "Ye and Joe watching my edit",
+    subtitle: "The Joe Rogan Experience · Stills",
+    role: "Editor of the featured clip",
+    body: [
+      "During their conversation on The Joe Rogan Experience, Ye and Joe Rogan watched a clip I edited.",
+    ],
+    thumbnail: '/art/ye-and-joe.jpg',
+    galleryLabel: 'Original frames',
+    gallery: ["/art/watching-ye.png", "/art/watching-joe.png"],
+    galleryCaptions: {"/art/watching-ye.png": "Ye", "/art/watching-joe.png": "Joe Rogan"},
+  },
+
+  {
     id: 'together',
     title: 'TOGETHER',
     subtitle: 'Chance the Rapper · Music Video',
@@ -223,6 +235,32 @@ export const projects: Project[] = [
     role: "Lead Camera Operator · Editor",
     youtubeId: 'ifRwRfdKrOE',
     thumbnail: '/thumbnails/3333.webp',
+  },
+
+  {
+    id: 'tree',
+    title: "Tree",
+    subtitle: "Chance the Rapper · Music video",
+    role: "Producer · Editor",
+    body: [
+      "Chance the Rapper, Lil Wayne and Smino each take a verse on “Tree.” I helped produce and edit the video, cutting from the close quarters of a dispensary to an open field and finally to three figures in silhouette.",
+    ],
+    thumbnail: '/art/tree.jpg',
+    cardImage: '/art/tree-scope.jpg',
+    youtubeId: 'jK-h12C4ggE',
+  },
+
+  {
+    id: 'wraith',
+    title: "Wraith",
+    subtitle: "Vic Mensa & Chance the Rapper · Music video",
+    role: "Editor",
+    body: [
+      "Vic Mensa and Chance the Rapper trade lines over a Smoko Ono beat in the third Star Line writing exercise. I cut between a crowded recording session, a toy aisle and the star-lit ceiling of a car, following the handoff from one voice to the next.",
+    ],
+    thumbnail: '/art/wraith.jpg',
+    cardImage: '/art/wraith-scope.jpg',
+    youtubeId: '25dieW8lhjU',
   },
 
   {
@@ -370,13 +408,13 @@ export const projects: Project[] = [
 
   {
     id: 'paris-fashion-week',
-    title: 'Paris Fashion Week',
-    subtitle: 'HighSnobiety, Short Film',
+    title: "Paris Fashion Week",
+    subtitle: "HighSnobiety · Short Film",
     body: [
-      "In “Virgil’s Vision,” Abel Paul George takes us through Paris Fashion Week, from the crowd outside the shows to the studios where artists work.",
-      "The first episode of Enigma’s eTV series opens with a tribute to Virgil Abloh. Shot by Vaughn Robison for Xposure.",
+      "In January 2023, we went to Paris Fashion Week to film the next generation of designers. With host Abel Paul George, we met Alexander DiGenova, Jonathan Choe of FFFPOSTALSERVICE and Joey Lit of Free the Youth.",
+      "Between shows, we visited Pigalle’s Stéphane Ashpool at his desk and painter Ludovic Nkoth at his easel. The film, “Virgil’s Vision,” opens Enigma’s eTV series with a tribute to Virgil Abloh.",
     ],
-    role: 'Camera Operator',
+    role: "Director · Editor · Camera Operator",
     youtubeId: 'xawYeQ3mltQ',
     thumbnail: '/art/paris-fashion-week.jpg',
     cardImage: '/art/paris-fashion-week-scope.jpg',
@@ -458,9 +496,9 @@ export const projects: Project[] = [
 
   {
     id: 'yeezy-stem-player',
-    title: 'YEEZY STEM PLAYER',
+    title: "Stem Player",
     titleLine2: 'POP-UP ACTIVATION · 3D DESIGN + CONCEPT',
-    subtitle: '3D Design · Concept Development · Activation Design',
+    subtitle: "Yeezy · Pop-up concept",
     body: [
       "The Stem Player's interface became the starting point for a space people could enter. Its circular form, tactile controls, and illuminated surface informed the 2022 pop-up concept.",
       "Explored through 3D renders, sculptural booth studies, and a cruciform layout how the product's visual language could guide movement and hands-on interaction."

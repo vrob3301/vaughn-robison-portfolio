@@ -107,16 +107,16 @@
   ],
   [
     "yeezy-stem-player",
-    "Yeezy Stem Player",
+    "Stem Player",
     "Design",
     "Yeezy · Pop-up concept",
     "3D Design · Spatial Concept Development",
     "/art/yeezy-stem-player-scope.jpg",
     {
       "id": "yeezy-stem-player",
-      "title": "YEEZY STEM PLAYER",
+      "title": "Stem Player",
       "titleLine2": "POP-UP ACTIVATION · 3D DESIGN + CONCEPT",
-      "subtitle": "3D Design · Concept Development · Activation Design",
+      "subtitle": "Yeezy · Pop-up concept",
       "body": [
         "The Stem Player's interface became the starting point for a space people could enter. Its circular form, tactile controls, and illuminated surface informed the 2022 pop-up concept.",
         "Explored through 3D renders, sculptural booth studies, and a cruciform layout how the product's visual language could guide movement and hands-on interaction."
@@ -266,12 +266,11 @@
     "/art/chance-the-rapper-scope.jpg",
     {
       "id": "chance-the-rapper",
-      "title": "CHANCE THE RAPPER",
-      "titleLine2": "ACID RAP 10 ARENA TOUR",
-      "subtitle": "Acid Rap 10 Arena Tour Production",
+      "title": "Acid Rap 10",
+      "subtitle": "Chance the Rapper · Arena tour",
       "body": [
-        "Ten years after Acid Rap, Chance the Rapper brought the mixtape back to audiences in Chicago, New York, and Los Angeles.",
-        "Assembled and led the visual-production team documenting the anniversary shows. The work preserved the live performances and the audience response as a new chapter in the project's history."
+        "Ten years after Acid Rap, Chance the Rapper brought the mixtape back to audiences in Chicago, New York and Los Angeles. I put together and led the team that documented the three shows.",
+        "At the Forum in Los Angeles, we cut the night down to a 32-second recap. For “Paranoia,” we stayed with the performance for the entire song."
       ],
       "role": "Visual Documentation Producer",
       "context": {
@@ -282,28 +281,48 @@
       "cover": "/art/chance-the-rapper.jpg",
       "gallery": [],
       "local": [
-        "New York recap",
+        "LA Forum recap",
         1.7777777777777777,
         true,
-        32.94
+        32.15
       ],
-      "original": "https://vimeo.com/1171402172"
+      "original": "https://vimeo.com/1171402172",
+      "additional": {
+        "label": "New York recap",
+        "cut": [
+          "New York recap",
+          1.7777777777777777,
+          true,
+          32.94
+        ],
+        "src": "/films/chance-the-rapper-ny.mp4"
+      },
+      "extra": {
+        "label": "Paranoia",
+        "cut": [
+          "Paranoia · LA Forum",
+          1.7777777777777777,
+          true,
+          315.42
+        ],
+        "src": "/films/paranoia.mp4"
+      },
+      "featureLabel": "LA Forum recap"
     }
   ],
   [
     "abel-paul-george",
-    "Abel Paul George",
+    "Yoroi Warrior",
     "Commercial",
-    "Enigma Curation · Merchandise campaign",
+    "Abel Paul George · Merchandise campaign",
     "Director · Producer",
     "/art/abel-paul-george-scope.jpg",
     {
       "id": "abel-paul-george",
-      "title": "ABEL PAUL GEORGE",
-      "subtitle": "Merchandise Commercial Campaign",
+      "title": "Yoroi Warrior",
+      "subtitle": "Abel Paul George · Merchandise campaign",
       "body": [
-        "A limited garment release unfolds across three films. For Abel Paul George and Enigma Curation, the campaign uses Serra Retreat's architecture and mountain setting to give the collection a contemplative visual language.",
-        "Directed and produced the series, using place and pacing to introduce the work."
+        "I directed and produced three short films for Abel Paul George’s Yoroi Warrior collection. We filmed at Serra Retreat, framing the sculpted shoulders of the hoodies against the lines of the buildings and the mountains beyond."
       ],
       "role": "Director · Producer",
       "cover": "/art/abel-paul-george.jpg",
@@ -489,9 +508,68 @@
           true,
           32.51
         ],
-        "src": "/films/just-a-drop.mp4"
+        "src": "/films/just-a-drop-live-clip.mp4"
       },
-      "hoverPreview": true
+      "local": [
+        "Music video",
+        1.7777777777777777,
+        true,
+        240.33
+      ]
+    }
+  ],
+  [
+    "tree",
+    "Tree",
+    "Music",
+    "Chance the Rapper · Music video",
+    "Producer · Editor",
+    "/art/tree-scope.jpg",
+    {
+      "id": "tree",
+      "title": "Tree",
+      "subtitle": "Chance the Rapper · Music video",
+      "role": "Producer · Editor",
+      "body": [
+        "Chance the Rapper, Lil Wayne and Smino each take a verse on “Tree.” I helped produce and edit the video, cutting from the close quarters of a dispensary to an open field and finally to three figures in silhouette."
+      ],
+      "cover": "/art/tree.jpg",
+      "gallery": [],
+      "local": [
+        "Music video",
+        1.7777777777777777,
+        true,
+        300.35
+      ],
+      "original": "https://www.youtube.com/watch?v=jK-h12C4ggE",
+      "featureLabel": "music video"
+    }
+  ],
+  [
+    "wraith",
+    "Wraith",
+    "Music",
+    "Vic Mensa & Chance the Rapper · Music video",
+    "Editor",
+    "/art/wraith-scope.jpg",
+    {
+      "id": "wraith",
+      "title": "Wraith",
+      "subtitle": "Vic Mensa & Chance the Rapper · Music video",
+      "role": "Editor",
+      "body": [
+        "Vic Mensa and Chance the Rapper trade lines over a Smoko Ono beat in the third Star Line writing exercise. I cut between a crowded recording session, a toy aisle and the star-lit ceiling of a car, following the handoff from one voice to the next."
+      ],
+      "cover": "/art/wraith.jpg",
+      "gallery": [],
+      "local": [
+        "Music video",
+        1.7777777777777777,
+        true,
+        147.8
+      ],
+      "original": "https://www.youtube.com/watch?v=25dieW8lhjU",
+      "featureLabel": "music video"
     }
   ],
   [
@@ -829,22 +907,22 @@
     "paris-fashion-week",
     "Paris Fashion Week",
     "Film",
-    "HighSnobiety, Short Film",
-    "Camera Operator",
+    "HighSnobiety · Short Film",
+    "Director · Editor · Camera Operator",
     "/art/paris-fashion-week-scope.jpg",
     {
       "id": "paris-fashion-week",
       "title": "Paris Fashion Week",
-      "subtitle": "HighSnobiety, Short Film",
+      "subtitle": "HighSnobiety · Short Film",
       "body": [
-        "In “Virgil’s Vision,” Abel Paul George takes us through Paris Fashion Week, from the crowd outside the shows to the studios where artists work.",
-        "The first episode of Enigma’s eTV series opens with a tribute to Virgil Abloh. Shot by Vaughn Robison for Xposure."
+        "In January 2023, we went to Paris Fashion Week to film the next generation of designers. With host Abel Paul George, we met Alexander DiGenova, Jonathan Choe of FFFPOSTALSERVICE and Joey Lit of Free the Youth.",
+        "Between shows, we visited Pigalle’s Stéphane Ashpool at his desk and painter Ludovic Nkoth at his easel. The film, “Virgil’s Vision,” opens Enigma’s eTV series with a tribute to Virgil Abloh."
       ],
-      "role": "Camera Operator",
+      "role": "Director · Editor · Camera Operator",
       "cover": "/art/paris-fashion-week.jpg",
       "gallery": [],
       "local": [
-        "HighSnobiety, Short Film",
+        "HighSnobiety · Short Film",
         1.7777777777777777,
         true,
         950.23
@@ -893,6 +971,35 @@
     }
   ],
   [
+    "ye-and-joe",
+    "Ye and Joe watching my edit",
+    "Film",
+    "The Joe Rogan Experience · Stills",
+    "Editor of the featured clip",
+    "/art/ye-and-joe.jpg",
+    {
+      "id": "ye-and-joe",
+      "title": "Ye and Joe watching my edit",
+      "subtitle": "The Joe Rogan Experience · Stills",
+      "role": "Editor of the featured clip",
+      "body": [
+        "During their conversation on The Joe Rogan Experience, Ye and Joe Rogan watched a clip I edited."
+      ],
+      "cover": "/art/ye-and-joe.jpg",
+      "gallery": [
+        {
+          "photo": "/art/watching-ye.png",
+          "caption": "Ye"
+        },
+        {
+          "photo": "/art/watching-joe.png",
+          "caption": "Joe Rogan"
+        }
+      ],
+      "galleryLabel": "Original frames"
+    }
+  ],
+  [
     "together",
     "Together",
     "Music",
@@ -920,9 +1027,14 @@
           true,
           31.91
         ],
-        "src": "/films/together.mp4"
+        "src": "/films/together-excerpt.mp4"
       },
-      "hoverPreview": true
+      "local": [
+        "Music video",
+        1.7777777777777777,
+        true,
+        182.58
+      ]
     }
   ],
   [

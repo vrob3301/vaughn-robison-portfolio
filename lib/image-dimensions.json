@@ -293,5 +293,40 @@
     "width": 1504,
     "height": 640,
     "encodingFormat": "image/jpeg"
+  },
+  "/art/tree.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "encodingFormat": "image/jpeg"
+  },
+  "/art/tree-scope.jpg": {
+    "width": 1504,
+    "height": 640,
+    "encodingFormat": "image/jpeg"
+  },
+  "/art/wraith.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "encodingFormat": "image/jpeg"
+  },
+  "/art/wraith-scope.jpg": {
+    "width": 1504,
+    "height": 640,
+    "encodingFormat": "image/jpeg"
+  },
+  "/art/ye-and-joe.jpg": {
+    "width": 1504,
+    "height": 640,
+    "encodingFormat": "image/jpeg"
+  },
+  "/art/watching-ye.png": {
+    "width": 1668,
+    "height": 570,
+    "encodingFormat": "image/png"
+  },
+  "/art/watching-joe.png": {
+    "width": 1834,
+    "height": 562,
+    "encodingFormat": "image/png"
   }
 }
