@@ -2,7 +2,7 @@ const viewer=$('#viewer'),frame=$('#frame'),panel=$('#sheet'),media=$('#player')
 let active=null,reading=false,libraryMode=false,place=0,shots=[],photoIndex=0,ratio=16/9,remembered=false,saveFocus,returnRect,seq=0
 const esc=s=>String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const seqList=()=>libraryMode?indexProjects:pjs
-const follow=k=>{let order=seqList(),i=order.findIndex(p=>p[0]===active[0]);return order[(i+k+order.length)%order.length]}
+const follow=k=>{let order=seqList().filter(p=>!p[6].carouselOnly),i=order.findIndex(p=>p[0]===active[0]);return order[(i+k+order.length)%order.length]}
 const videoOf=m=>m.local||m.original
 function sizeScreen(){
  if(!active||active[6].caseStudy)return
@@ -37,7 +37,7 @@ function details(p){
  $('#info').innerHTML='<div class="kicker">'+esc(label+extra)+'</div><h1>'+esc(p[1])+'</h1><h2>'+esc(m.role)+'</h2>'+m.body.map(line=>'<p>'+esc(line)+'</p>').join('')+(ctx?pressCredit(ctx):'')+(m.link?'<a href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.linkLabel||'Visit New Bible Belt')+' ↗</a>':'')
  shots=m.gallery.slice()
  if(m.stillRatio||!videoOf(m)||m.id==='yeezy-stem-player')shots.unshift({photo:m.cover,caption:p[1]})
- $('#galleryItems').innerHTML=shots.length>0&&(shots.length>1||videoOf(m))?'<h3 class="kicker">'+esc(m.galleryLabel||'Project images')+'</h3><div>'+shots.map((obj,i)=>m.id==='ye-and-joe'&&i===0?'':'<button data-img="'+i+'" aria-label="Enlarge image '+(i+1)+'"><span class="exhibit"><img loading="lazy" src="'+obj.photo+'" alt="'+esc(obj.caption||p[1]+' · '+(i+1))+'"></span></button>').join('')+'</div>':''
+ $('#galleryItems').innerHTML=shots.length>0&&(shots.length>1||videoOf(m))?'<h3 class="kicker">'+esc(m.galleryLabel||'Project images')+'</h3><div>'+shots.map((obj,i)=>'<button data-img="'+i+'" aria-label="Enlarge image '+(i+1)+'"><span class="exhibit"><img loading="lazy" src="'+obj.photo+'" alt="'+esc(obj.caption||p[1]+' · '+(i+1))+'"></span></button>').join('')+'</div>':''
  let n=follow(1)
  $('#upnext').innerHTML='<button><span class="thumb"><span class="surface"><img src="'+n[5]+'" alt=""></span></span><span><span class="kicker">Next project</span><strong>'+esc(n[1])+'</strong></span><span>→</span></button>'
  setExhibit($('#upnext img'))
@@ -45,6 +45,14 @@ function details(p){
  panel.scrollTop=0
 }
 function screen(p,origin,fromIndex=false,instant=false,viaHistory=false,preserve=false){
+ // Standalone frames have no player, notes, gallery or project controls.
+ if(p[6].carouselOnly){
+   if(active)shut(true,true)
+   showSlide(p,true)
+   if(viaHistory)history.replaceState(null,'','/')
+   if(fromIndex)planes[pjs.indexOf(p)].tick.focus({preventScroll:true})
+   return
+ }
  endPreview();endStory()
  const change=!!active,stay=preserve&&reading,key=++seq,m=p[6]
  if(!change){

@@ -1,8 +1,7 @@
-// One texture for the carousel, index and cinema. The uncropped
-// screenshots remain available separately in the lightbox.
+// Keep the uncropped frames in the source tree. Publish only the carousel diptych.
 module.exports=async function reactions(sharp,art){
  const path=require('node:path')
- const row=async (name,top)=>sharp(path.join(art,'watching-'+name+'.png'))
+ const row=async (name,top)=>sharp(path.join(__dirname,'watching-'+name+'.png'))
    .resize({width:1504})
    .extract({left:0,top,width:1504,height:320}).png().toBuffer()
  await sharp({create:{width:1504,height:640,channels:3,background:'#000'}})

@@ -131,3 +131,6 @@ body.playing:has(#viewer.idle:not(.read)) header:not(:hover,:focus-within){opaci
 @media(max-width:360px){
  #ticks{max-width:calc(100vw - 230px)}
 }
+#caption #label:disabled{opacity:1;color:inherit;-webkit-text-fill-color:currentColor;cursor:default;pointer-events:none}
+.row:not(:has(.context)) strong{grid-column:3 / 5}
+@media(max-width:740px){.row:not(:has(.context)) strong{grid-area:1 / 2 / 3 / 3}}

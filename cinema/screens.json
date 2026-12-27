@@ -974,29 +974,15 @@
     "ye-and-joe",
     "Ye and Joe watching my edit",
     "Film",
-    "The Joe Rogan Experience · Stills",
-    "Editor of the featured clip",
+    "",
+    "",
     "/art/ye-and-joe.jpg",
     {
       "id": "ye-and-joe",
       "title": "Ye and Joe watching my edit",
-      "subtitle": "The Joe Rogan Experience · Stills",
-      "role": "Editor of the featured clip",
-      "body": [
-        "During their conversation on The Joe Rogan Experience, Ye and Joe Rogan watched a clip I edited."
-      ],
+      "carouselOnly": true,
       "cover": "/art/ye-and-joe.jpg",
-      "gallery": [
-        {
-          "photo": "/art/watching-ye.png",
-          "caption": "Ye"
-        },
-        {
-          "photo": "/art/watching-joe.png",
-          "caption": "Joe Rogan"
-        }
-      ],
-      "galleryLabel": "Original frames"
+      "gallery": []
     }
   ],
   [

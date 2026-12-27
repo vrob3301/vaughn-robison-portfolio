@@ -35,7 +35,11 @@ function label(i){
  if(i===selection)return
  planes[selection]?.el.removeAttribute('aria-current')
  selection=i;planes[i].el.setAttribute('aria-current','true')
- let p=pjs[i];$('#title').textContent=p[1];$('#detail').textContent=p[3];$('#number').textContent=String(i+1).padStart(2,'0');$('#label').title='Open '+p[1]
+ let p=pjs[i];$('#title').textContent=p[1];$('#detail').textContent=p[3];$('#number').textContent=String(i+1).padStart(2,'0');$('#detail').hidden=!p[3]
+ const caption=$('#label'),staticFrame=p[6].carouselOnly&&mode==='front'
+ caption.disabled=!!staticFrame
+ if(staticFrame)caption.removeAttribute('title')
+ else caption.title=(p[6].carouselOnly?'Show in carousel: ':'Open ')+p[1]
  planes.forEach((pl,j)=>{
    pl.tick.setAttribute('aria-pressed',i===j)
    pl.tick.tabIndex=i===j?0:-1
@@ -110,7 +114,7 @@ function paint(){
   if(cell||rel>=-2||N<=6)draws.push(draw)
   el.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) rotateY('+yaw+'deg) rotateX('+pitch+'deg) scale('+scale+')'
   el.style.zIndex=String(5000+Math.round(z))
-  el.style.opacity=visible;el.style.pointerEvents=visible<.49?'none':'auto'
+  el.style.opacity=visible;el.style.pointerEvents=visible<.49||i===curr&&mode==='front'&&pjs[i][6].carouselOnly?'none':'auto'
   if(!lit){
    pl.fog.style.opacity=depth
    pl.blur.style.opacity=Math.min(1,depth*2.5)
@@ -131,6 +135,10 @@ function view(v,instant=false){
    const i=mod(Math.round(spin.to))
    stop(spin,i);space.reset(i)
  }else if(!top&&mode==='orbit')stop(spin,space.focalIndex())
+ if(mode!==v&&pjs[selection]?.[6].carouselOnly){
+   planes[selection].el.removeAttribute('aria-current')
+   selection=-1
+ }
  mode=v;relax()
  $('#gallery').classList.toggle('orbiting',top)
  $('#gallery').setAttribute('aria-roledescription',top?'3D project gallery':'carousel')
@@ -152,7 +160,13 @@ function pick(i,instant=false){
  const n=Math.round(spin.x),delta=mod(i-n+N/2)-N/2
  turn(n+delta,instant||Math.abs(delta)>3)
 }
+function showSlide(p,instant){
+ if(!index.hidden)list(false)
+ if(mode==='orbit')view('front',instant)
+ pick(pjs.indexOf(p),instant)
+}
 function openFrame(i,instant=false,snap){
+ if(pjs[i][6].carouselOnly){showSlide(pjs[i],instant);return}
  const from=planes[i].el.getBoundingClientRect()
  if(mode!=='orbit'||space.focalIndex()!==i)pick(i,instant)
  screen(pjs[i],from,false,instant)
@@ -211,7 +225,7 @@ function orbitUp(e){
    return
  }
  if(e.type!=='pointerup'||d.chosen===null)return
- if(d.chosen===space.focalIndex()){
+ if(d.chosen===space.focalIndex()||pjs[d.chosen][6].carouselOnly){
    guardTap(e)
    openFrame(d.chosen,false,d.snap)
  }else pick(d.chosen)
@@ -318,7 +332,7 @@ for(let name of ['All','Film','Music','Commercial','Live','Design']){
  indexProjects=name==='All'?projects:projects.filter(p=>p[2]===name)
  $('#head h1 sup').textContent=indexProjects.length
  $('#head h1 span').textContent=name==='All'?'All work':name
- $('#rows').innerHTML=indexProjects.map((p,i)=>'<a class="row" data-key="'+p[0]+'" href="/work/'+p[0]+'"><span class="mono">'+String(i+1).padStart(2,'0')+'</span><span class="thumb"><span class="surface"><img alt="" loading="lazy" src="'+p[5]+'"></span></span><strong>'+p[1]+'</strong><span class="context">'+p[3]+'</span><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13"/></svg></a>').join('')
+ $('#rows').innerHTML=indexProjects.map((p,i)=>'<a class="row" data-key="'+p[0]+'" href="/work/'+p[0]+'"><span class="mono">'+String(i+1).padStart(2,'0')+'</span><span class="thumb"><span class="surface"><img alt="" loading="lazy" src="'+p[5]+'"></span></span><strong>'+p[1]+'</strong>'+(p[3]?'<span class="context">'+p[3]+'</span>':'')+'<svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13"/></svg></a>').join('')
  for(const image of index.querySelectorAll('.thumb img'))setExhibit(image)
  index.scrollTop=0}}
 //__PREVIEW__

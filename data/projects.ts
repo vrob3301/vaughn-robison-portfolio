@@ -187,15 +187,9 @@ export const projects: Project[] = [
   {
     id: 'ye-and-joe',
     title: "Ye and Joe watching my edit",
-    subtitle: "The Joe Rogan Experience · Stills",
-    role: "Editor of the featured clip",
-    body: [
-      "During their conversation on The Joe Rogan Experience, Ye and Joe Rogan watched a clip I edited.",
-    ],
+    subtitle: '',
+    body: [],
     thumbnail: '/art/ye-and-joe.jpg',
-    galleryLabel: 'Original frames',
-    gallery: ["/art/watching-ye.png", "/art/watching-joe.png"],
-    galleryCaptions: {"/art/watching-ye.png": "Ye", "/art/watching-joe.png": "Joe Rogan"},
   },
 
   {
