@@ -39,7 +39,7 @@ export default function Page() {
         <main className={styles.holding}>
           <div className={styles.marks}>
             <img className={styles.monogram} src="/vr-monogram-vector.svg" alt="Vaughn Robison" width="180" height="180" />
-            <img className={styles.nativity} src="/nativity.webp" alt="The Nativity" width="730" height="710" />
+            <img className={styles.nativity} src="/nativity-traced.webp" alt="The Nativity" width="730" height="710" />
           </div>
           <a href="mailto:info@vaughn-robison.com">Contact</a>
         </main>
