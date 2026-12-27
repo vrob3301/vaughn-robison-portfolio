@@ -6,6 +6,10 @@
 #frame .poster{transition:opacity .25s ease}
 #frame>.spill,#frame #reflection{z-index:0;pointer-events:none}
 #frame #still{z-index:1}
+#frame:not(:fullscreen):not(.wide) #player video.matted{
+  width:var(--picture-width);height:var(--picture-height);max-width:none;max-height:none;
+  inset:50% auto auto 50%;transform:translate(-50%,-50%)
+}
 .aperture,#galleryItems .exhibit img,#lightbox .exhibit img{
   -webkit-mask:var(--window,none) center / 100% 100% no-repeat;
   mask:var(--window,none) center / 100% 100% no-repeat;
@@ -14,7 +18,7 @@
 #frame:is(:fullscreen,.wide) .aperture{-webkit-mask:none;mask:none}
 #frame>.spill{
   transition:none;
-  filter:blur(clamp(18px,calc(var(--short)*.09),80px)) saturate(1.32);
+  transform:scale(1.025,1.065);filter:blur(clamp(12px,calc(var(--short)*.09),72px)) saturate(1.22);
   opacity:.23
 }
 .dark #frame>.spill{opacity:.31}
@@ -28,11 +32,12 @@
 #viewer #frame #reflection.on{opacity:.15}
 .dark #viewer #frame #reflection.on{opacity:.265}
 .exhibit{display:block;position:relative;isolation:isolate;--short:180px}
+#lightbox{overflow:hidden}
 #lightbox .exhibit{width:max-content;margin:auto}
 .exhibit:before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  content:"";position:absolute;inset:calc(var(--short)*-.035);z-index:-1;pointer-events:none;
   background:var(--image,none) center / 100% 100% no-repeat;
-  filter:blur(clamp(10px,calc(var(--short)*.095),65px)) saturate(1.35);opacity:.2
+  filter:blur(clamp(6px,calc(var(--short)*.09),65px)) saturate(1.22);opacity:.18
 }
 .dark .exhibit:before,#lightbox .exhibit:before{opacity:.32}
 #info aside p{font:inherit;max-width:46ch;margin:0}

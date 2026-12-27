@@ -51,15 +51,30 @@
 }
 /* A single decoder serves both index and spatial previews */
 .plate video,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:3;pointer-events:none;display:block;border-radius:inherit;transition:opacity .36s}
-.lit .plate>video{display:block;opacity:0}
+.lit .plate>.surface:has(video){display:block;opacity:0}
+.lit .surface>:not(video){display:none}
 #stage:not(.lit) .running video,.thumb.running video{opacity:1}
 #stage:not(.lit) .running .fog{opacity:.12!important}
 #ticks button{width:clamp(8px,.94vw,17px)}
 #ticks i{height:7px}
 #ticks [aria-pressed=true] i{transform:scaleY(2.4)}
 #head{z-index:2}
+#head::after{content:"";position:absolute;inset:100% -18px auto;height:13px;pointer-events:none;background:linear-gradient(var(--paper),transparent)}
 .row{grid-template-columns:32px 105px 1fr auto 26px;gap:20px;padding:11px 0;transition:background-color .2s}
-.row .thumb{position:relative;display:block;aspect-ratio:2.35;overflow:hidden;border-radius:3px;background:#151518;pointer-events:none}
+.thumb{position:relative;isolation:isolate;display:block;aspect-ratio:2.35;min-width:0;pointer-events:none}
+.surface{position:absolute;inset:0;display:block;overflow:hidden}
+.thumb::before{content:"";position:absolute;inset:-4% -1.7%;z-index:-1;background:var(--image,none) center / cover no-repeat;filter:blur(clamp(4px,.46vw,8px)) saturate(1.2);opacity:.16}
+.dark .thumb::before{opacity:.34}
+.row[data-key="3333"] .thumb::before{background-position:center 21%}
+#upnext .thumb::before{filter:blur(clamp(6px,.65vw,12px)) saturate(1.2)}
+/* Match the 36% padding (in units of height) on the 2.35:1 sampler. */
+.preview-halo{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1;
+ width:130.64%;height:172%;filter:blur(3px) saturate(1.17);opacity:.15;pointer-events:none
+}
+.dark .preview-halo{opacity:.265}
+.plate .preview-halo{filter:blur(clamp(4px,1vw,15px)) saturate(1.17)}
+.thumb.running::before,#stage:not(.lit) .running .bloom{visibility:hidden}
 .thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .row[data-key="3333"] img{object-position:center 21%}
 @media(max-width:740px){

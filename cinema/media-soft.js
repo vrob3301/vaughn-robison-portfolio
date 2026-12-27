@@ -57,7 +57,8 @@ function setExhibit(image){
  const spill=()=>{
    if(!image.isConnected||!image.naturalWidth)return
    // Reuse the browser's selected srcset asset, including on retina displays.
-   image.parentElement.style.setProperty('--image','url("'+(image.currentSrc||image.src)+'")')
+   const holder=image.closest('.thumb')||image.parentElement
+   holder.style.setProperty('--image','url("'+(image.currentSrc||image.src)+'")')
    if(image.closest('.g-picture,#lightbox.artFull'))fitCover(image,image.clientWidth,image.clientHeight)
  }
  image.onload=spill
@@ -79,25 +80,30 @@ const colors=tint.getContext('2d',{alpha:false})
 const feather=falloff.getContext('2d')
 const softened=document.createElement('canvas')
 const downsample=softened.getContext('2d',{alpha:false})
-// Fractional insets for the baked-in black mattes. Only the light sampler
-// looks inside them. The player still shows the complete original frame.
-const lightInsets={'donda-sessions':[.10,.30],'nba-experience':[0,.17]}
+// Align the on-page aperture and light with the picture inside the
+// vertical Donda trailer. Keep the original file intact for fullscreen.
+const filmInsets={'donda-sessions':[66/760,398/1350]}
 const fullPicture=[0,0]
 let columns,rows
 const strips=(pixels,size,pad)=>[[0,1,0,pad],[0,pixels,pad,size],[pixels-1,1,pad+size,pad]]
 function paintSpill(video,ctx,[u,v]=fullPicture){
- const aspect=video.videoWidth/video.videoHeight
+ const aspect=video.videoWidth*(1-2*u)/(video.videoHeight*(1-2*v))
  if(!Number.isFinite(aspect)||!aspect)return
  const w=Math.round(100*Math.max(1,aspect)),h=Math.round(100*Math.max(1,1/aspect))
  const pad=36,W=w+2*pad,H=h+2*pad
+ // The player and hover previews share the sampler but own separate output surfaces.
+ if(ctx.canvas.width!==W||ctx.canvas.height!==H){
+   ctx.canvas.width=W;ctx.canvas.height=H
+ }
  if(falloff.width!==W||falloff.height!==H){
-   ctx.canvas.width=falloff.width=W;ctx.canvas.height=falloff.height=H
+   falloff.width=W;falloff.height=H
    tint.width=Math.round(w/10);tint.height=Math.round(h/10)
    const alpha=feather.createImageData(W,H)
    for(let y=0,k=3;y<H;y++)for(let x=0;x<W;x++,k+=4){
      const d=edgeDistance((x+.5-pad)/100,(y+.5-pad)/100,w/100,h/100)
-     const t=Math.max(0,.067-d)
-     alpha.data[k]=255*(.63*Math.exp(-t*t/.012)+.37*Math.exp(-t*t/.045))
+     const t=Math.max(0,.04-d),end=clamp((d+.354)/.12,0,1)
+     const haze=.68*Math.exp(-t*t/.012)+.32*Math.exp(-t*t/.044)
+     alpha.data[k]=255*haze*end*end*(3-2*end)
    }
    feather.putImageData(alpha,0,0)
    softened.width=tint.width*4;softened.height=tint.height*4

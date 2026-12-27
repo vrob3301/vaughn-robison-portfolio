@@ -143,7 +143,13 @@ function player(p,key,options={}){
  const cut=p[6].local
  if(!cut)return
  const v=current=document.createElement('video')
- v.lightInset=lightInsets[p[0]]
+ v.lightInset=filmInsets[p[0]]
+ if(v.lightInset){
+   const [x,y]=v.lightInset
+   v.style.setProperty('--picture-width',100/(1-2*x)+'%')
+   v.style.setProperty('--picture-height',100/(1-2*y)+'%')
+   v.classList.add('matted')
+ }
  if(options.poster)v.poster=options.poster
  if(options.position>0)v.addEventListener('loadedmetadata',()=>{if(current===v)v.currentTime=Math.min(v.duration,options.position)},{once:true})
  v.controls=false;v.playsInline=true;v.preload='auto';v.disablePictureInPicture=true

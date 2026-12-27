@@ -24,6 +24,7 @@ function endPreview(){
      plane.fadeAt=performance.now();plane.fadeFrom=plane.mix||0
      plane.movie=null;plane.mix=0;request()
    }
+   ticket.halo?.remove()
    node.classList.remove('running')
    clip.remove()
    clip.removeAttribute('src')
@@ -47,17 +48,30 @@ function queuePreview(p,node,plane){
    if(p[6].fileUrl)clip.addEventListener('loadedmetadata',()=>{
      if(preview===ticket&&clip.duration>4)clip.currentTime=Math.min(10,clip.duration*.12)
    },{once:true})
-   node.append(clip)
+   const inset=previewInset(p[0])
+   if(inset)clip.style.transform='scale('+1/(1-2*inset)+')'
+   const crop=[inset,inset]
+   node.querySelector('.surface').append(clip)
    let start=0
    function nextFrame(){
      if(preview!==ticket)return
      if(clip.readyState>=2){
        if(!start){start=performance.now();node.classList.add('running')}
-       if(plane){
+       if(plane&&stage.classList.contains('lit')){
          plane.movie=clip
          plane.mix=clamp((performance.now()-start)/380,0,1)
          request()
-       }else return
+       }else{
+         // One decoder feeds both the thumbnail and its edge light.
+         if(!ticket.halo){
+           const halo=ticket.halo=document.createElement('canvas')
+           halo.className='preview-halo'
+           halo.setAttribute('aria-hidden','true')
+           ticket.ctx=halo.getContext('2d')
+           node.append(halo)
+         }
+         paintSpill(clip,ticket.ctx,crop)
+       }
      }
      if(clip.requestVideoFrameCallback)ticket.callback=clip.requestVideoFrameCallback(nextFrame)
      else ticket.raf=requestAnimationFrame(nextFrame)

@@ -1,5 +1,5 @@
 import {spatialView} from './orbit.js'
-import {projection} from './scope.js'
+import {projection,previewInset} from './scope.js'
 import {spring} from 'motion'
 // Keep the archive order independent from the opening film.
 const lead=projects.find(p=>p[0]==='in-whose-name')
@@ -24,7 +24,7 @@ function loop(t){raf=0;for(const a of axes){if(a.anim){let r=a.anim.next(Math.ma
 const planes=pjs.map((p,i)=>{
  const el=document.createElement('button'),sh=document.createElement('div'),tick=document.createElement('button')
  sh.className='shadow';el.className='plate';el.tabIndex=-1;el.dataset.i=i;el.dataset.key=p[0]
- el.innerHTML='<img class="bloom" alt=""><img class="print" alt=""><div class="veil"><img alt="" class="mist"></div><div class="skin"></div><div class="edge"></div><div class="fog"></div>'
+ el.innerHTML='<img class="bloom" alt=""><span class="surface"><img class="print" alt=""><div class="veil"><img alt="" class="mist"></div><div class="skin"></div><div class="edge"></div><div class="fog"></div></span>'
  el.querySelectorAll('img').forEach(im=>{im.src=p[5];im.draggable=false})
  el.setAttribute('aria-label',p[1]);field.append(sh,el)
  tick.innerHTML='<i></i>';tick.title=p[1];tick.setAttribute('aria-label','Show '+p[1]);tick.onclick=e=>pick(i,e.detail===0);$('#ticks').append(tick);el.onclick=e=>{if(e.detail===0&&!drag)openFrame(i,true)}
@@ -302,7 +302,8 @@ document.onkeydown=e=>{if(e.altKey||e.metaKey||e.ctrlKey)return
 for(let name of ['All','Film','Music','Commercial','Live','Design']){
  let f=document.createElement('button');f.textContent=name;$('.filters').append(f);f.onclick=()=>{endPreview();
  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===f))
- $('#rows').innerHTML=projects.map((p,i)=>name==='All'||p[2]===name?'<a class="row" data-key="'+p[0]+'" href="/work/'+p[0]+'"><span class="mono">'+String(i+1).padStart(2,'0')+'</span><span class="thumb"><img alt="" loading="lazy" src="'+p[5]+'"></span><strong>'+p[1]+'</strong><span class="context">'+p[3]+'</span><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13"/></svg></a>':'').join('')
+ $('#rows').innerHTML=projects.map((p,i)=>name==='All'||p[2]===name?'<a class="row" data-key="'+p[0]+'" href="/work/'+p[0]+'"><span class="mono">'+String(i+1).padStart(2,'0')+'</span><span class="thumb"><span class="surface"><img alt="" loading="lazy" src="'+p[5]+'"></span></span><strong>'+p[1]+'</strong><span class="context">'+p[3]+'</span><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13"/></svg></a>':'').join('')
+ for(const image of index.querySelectorAll('.thumb img'))setExhibit(image)
  index.scrollTop=0}}
 //__PREVIEW__
 //__VIEWER__

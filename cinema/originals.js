@@ -39,7 +39,8 @@ function switchCut(){
  const m=active[6],bounds=frame.getBoundingClientRect()
  originalActions(active,!extraSelected)
  const cut=extraSelected?m.extra.cut:m.local
- ratio=cut?.[1]||16/9
+ const [x,y]=extraSelected&&filmInsets[active[0]]||fullPicture
+ ratio=cut ? cut[1]*(1-2*x)/(1-2*y) : 16/9
  $('#credit p').textContent=cut?.[0]||active[3]
  sizeScreen();slide(bounds)
  playSelection(active,++seq)

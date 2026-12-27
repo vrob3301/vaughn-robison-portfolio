@@ -1,6 +1,6 @@
-// The 2.35:1 previews retain less of the original mattes than the full films.
-const previewInsets={'donda-sessions':[.10,0],'nba-experience':[0,.06]}
-const fullPreview=[0,0]
+// The Donda teaser includes a pillarbox. Apply the same framing to the
+// image and its light for WebGL, the index and the no-WebGL fallback.
+export const previewInset=key=>key==='donda-sessions' ? 88/940 : 0
 export function projection(scene,planes,refresh){
  const canvas=document.createElement('canvas')
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,depth:false,powerPreference:'low-power'})
@@ -47,8 +47,8 @@ export function projection(scene,planes,refresh){
  uniform sampler2D outgoing;
  uniform vec4 dissolve;
  uniform float progress;
- uniform vec2 movieInset;
- vec3 sampleScreen(vec2 p,float lod,bool lightOnly){
+ uniform float movieInset;
+ vec3 sampleScreen(vec2 p,float lod){
    vec3 still=textureLod(image,p,lod).rgb;
    if(dissolve.w>0.){
      vec2 q=clamp(plane,vec2(-.499),vec2(.499))*dissolve.xy+.5+vec2(0.,dissolve.z);
@@ -60,7 +60,7 @@ export function projection(scene,planes,refresh){
    vec2 filmSize=vec2(textureSize(movie,0));
    float relation=(params.x/params.y)/(filmSize.x/filmSize.y);
    vec2 videoUV=clamp(plane,vec2(-.499),vec2(.499))*min(vec2(1.),vec2(relation,1./relation))+.5;
-   if(lightOnly)videoUV=mix(movieInset,1.-movieInset,videoUV);
+   videoUV=.5+(videoUV-.5)*(1.-2.*movieInset);
    return mix(still,textureLod(movie,videoUV,max(0.,lod-.45)).rgb,progress);
  }
  uniform vec2 crop;uniform float offsetY;
@@ -81,16 +81,18 @@ export function projection(scene,planes,refresh){
    // like the .08 corner setting on the original 2.39 Fusion rectangle.
    float coverage=bell(z.x)*bell(z.y)*(1.-.37*exp(-.22*dot(z,z)));
    float edge=min(inset.x,inset.y);
-   float outD=length(min(inset,vec2(0.)));
+   // A rounded contour and two soft falloffs, both fully transparent
+   // before the edge of the curved mesh.
+   float outD=max(0.,length(max(.085-inset,vec2(0.)))-.085);
    vec2 p=clamp(plane,vec2(-.499),vec2(.499))*crop+.5+vec2(0.,offsetY*(1.-crop.y));
    float size=max(1.,float(textureSize(image,0).x)*crop.x/unit.x);
    float lod=clamp(log2(max(fwidth(p.x)*float(textureSize(image,0).x),1.))-.34,0.,5.);
    vec3 base=colors.rgb;
    float power=(1.-depth*.81)*(.92+.22*lift);
-   float haze=(.18*exp(-outD*12.)+.041*exp(-outD*5.5))*(1.-smoothstep(.26,.46,outD));
+   float haze=(.164*exp(-outD*outD/.012)+.071*exp(-outD*outD/.044))*(1.-smoothstep(.26,.45,outD));
    float spill=haze*power*(1.-coverage)*mix(.43,.92,night);
    if(coverage<.0001&&spill<.00015){color=vec4(0.);return;}
-   vec3 wash=sampleScreen(p,log2(size)+log2(.090+outD*.55),true);
+   vec3 wash=sampleScreen(p,log2(size)+log2(.090+outD*.55));
    float l=luminance(wash);
    vec3 tint=clamp(mix(vec3(l),wash,1.32),vec3(.0),vec3(1.));
    vec3 aura=mix(wash,mix(base,tint,.94),night);
@@ -100,8 +102,8 @@ export function projection(scene,planes,refresh){
    if(coverage>.0001){
      float softness=1.-smoothstep(-.022,.076,edge);
      float nearLod=max(lod,log2(size*.020));
-     vec3 raw=sampleScreen(p,lod+depth*3.45,false);
-     vec3 local=sampleScreen(p,nearLod+depth*1.35,false);
+     vec3 raw=sampleScreen(p,lod+depth*3.45);
+     vec3 local=sampleScreen(p,nearLod+depth*1.35);
      vec3 film=mix(raw,local,.56*softness);
      // Light leaks most at bright details and never forms a uniform outline.
      vec3 bloom=max(vec3(0.),local-.49)*vec3(1.,.78,.56);
@@ -168,7 +170,7 @@ export function projection(scene,planes,refresh){
       if(strength>0)refresh();else pl.fadeFrom=0
     }
     gl.uniform1f(U.progress,strength)
-    if(strength>0)gl.uniform2f(U.movieInset,...(previewInsets[pl.el.dataset.key]||fullPreview))
+    if(strength>0)gl.uniform1f(U.movieInset,previewInset(pl.el.dataset.key))
     if(blend){
       const prior=planes[replace],aspect=width/height/prior.aspect
       gl.activeTexture(gl.TEXTURE2)

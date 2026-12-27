@@ -1,5 +1,5 @@
 /* A feathered aperture for the smaller index, project and non-WebGL surfaces. */
-:is(.row .thumb, #upnext img, #stage:not(.lit) .plate){
+:is(.thumb, #stage:not(.lit) .plate)>.surface{
   --horizontal:linear-gradient(to right,transparent, #0002 .54%, #0008 1.65%, #000e 2.8%, #000 4.5%, #000 95.5%, #000e 97.2%, #0008 98.35%, #0002 99.46%,transparent);
   --vertical:linear-gradient(to bottom,transparent, #0002 1.2%, #0008 3.9%, #000e 6.6%, #000 10%, #000 90%, #000e 93.4%, #0008 96.1%, #0002 98.8%,transparent);
   -webkit-mask-image:var(--horizontal),var(--vertical);

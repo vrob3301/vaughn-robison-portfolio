@@ -36,7 +36,8 @@ function details(p){
  if(m.stillRatio||!videoOf(m)||m.id==='yeezy-stem-player')shots.unshift({photo:m.cover,caption:p[1]})
  $('#galleryItems').innerHTML=shots.length>0&&(shots.length>1||videoOf(m))?'<h3 class="kicker">'+esc(m.galleryLabel||'Project images')+'</h3><div>'+shots.map((obj,i)=>'<button data-img="'+i+'" aria-label="Enlarge image '+(i+1)+'"><span class="exhibit"><img loading="lazy" src="'+obj.photo+'" alt="'+esc(obj.caption||p[1]+' · '+(i+1))+'"></span></button>').join('')+'</div>':''
  let n=follow(1)
- $('#upnext').innerHTML='<button><img src="'+n[5]+'" alt=""><span><span class="kicker">Next project</span><strong>'+esc(n[1])+'</strong></span><span>→</span></button>'
+ $('#upnext').innerHTML='<button><span class="thumb"><span class="surface"><img src="'+n[5]+'" alt=""></span></span><span><span class="kicker">Next project</span><strong>'+esc(n[1])+'</strong></span><span>→</span></button>'
+ setExhibit($('#upnext img'))
  prepareArt()
  panel.scrollTop=0
 }

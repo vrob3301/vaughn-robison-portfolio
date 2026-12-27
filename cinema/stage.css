@@ -62,7 +62,7 @@ footer button{font-size:12px;gap:6px}#meter{gap:7px}#ticks button{width:15px}#ti
 .lit .plate{background:transparent;box-shadow:none}
 .lit .plate>*{display:none}
 #stage:not(.lit) .plate{box-shadow:0 0 12px #ffecd413,0 0 60px #f1c9ae10}
-#stage:not(.lit) .bloom{transform:scale(1.12);filter:blur(38px) saturate(1.1);border-radius:12%}
+#stage:not(.lit) .bloom{transform:scale(1.05);filter:blur(clamp(9px,1.9vw,38px)) saturate(1.22);border-radius:8%}
 #stage:not(.lit) .plate:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 1px #ffffff1f}
 #stage{transition:background-color 200ms ease}
 .dark.cinema #stage{background:#020204}
@@ -80,8 +80,8 @@ header{transition:opacity 200ms ease}
 #orbitScale .mono{font-size:12px;color:var(--softer);font-variant-numeric:tabular-nums}
 #gallery.orbiting #caption{top:78%}
 #gallery.orbiting #stage{
-  -webkit-mask-image:linear-gradient(transparent max(66px,9%),black max(88px,13%),black 71%,transparent 75%);
-  mask-image:linear-gradient(transparent max(66px,9%),black max(88px,13%),black 71%,transparent 75%);
+  -webkit-mask-image:linear-gradient(transparent max(56px,7%),#0003 max(64px,9%),#000c max(80px,12%),black max(90px,14%),black 68%,#000c 70%,#0003 73%,transparent 75%);
+  mask-image:linear-gradient(transparent max(56px,7%),#0003 max(64px,9%),#000c max(80px,12%),black max(90px,14%),black 68%,#000c 70%,#0003 73%,transparent 75%);
 }
 #gallery.orbiting .plate{cursor:zoom-in}
 #gallery.orbiting .plate[aria-current]{cursor:pointer}
@@ -102,8 +102,8 @@ header{transition:opacity 200ms ease}
  #gallery.orbiting #caption{top:70%}
  #gallery.orbiting #detail{display:none}
  #gallery.orbiting #stage{
-  -webkit-mask-image:linear-gradient(transparent 49px,black max(60px,16%),black 65%,transparent 70%);
-  mask-image:linear-gradient(transparent 49px,black max(60px,16%),black 65%,transparent 70%);
+  -webkit-mask-image:linear-gradient(transparent 42px,#0005 51px,black max(65px,17%),black 63%,#000b 66%,transparent 70%);
+  mask-image:linear-gradient(transparent 42px,#0005 51px,black max(65px,17%),black 63%,#000b 66%,transparent 70%);
  }
  #gallery.orbiting #title{font-size:19px}
 }
