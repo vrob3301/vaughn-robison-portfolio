@@ -17,7 +17,7 @@ function displayBio(id){
    document.body.classList.add('isBio')
    for(const el of [$('#gallery'),viewer,index])el.inert=true
 
-   menu.innerHTML='Index <span>+</span>';menu.setAttribute('aria-expanded','false')
+   setArchiveButton(false)
 
  }
  bioSection=id
@@ -53,8 +53,7 @@ function leaveBio(restore){
  aboutLink.removeAttribute('aria-current');$('#contact').removeAttribute('aria-current')
  viewer.inert=index.inert=false
  $('#gallery').inert=!!active
- menu.innerHTML=index.hidden?'Index <span>+</span>':'Close <span>×</span>'
- menu.setAttribute('aria-expanded',String(!index.hidden))
+ setArchiveButton(!index.hidden)
  document.title=active?active[1]+' — Vaughn Robison':'Vaughn Robison — Selected Work'
  if(restore){
    aboutLink.focus({preventScroll:true})

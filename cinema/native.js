@@ -308,7 +308,12 @@ stage.addEventListener('wheel',e=>{
  wheelLast=e.timeStamp;dist+=delta*(e.deltaMode?30:1)
  if(!latched&&Math.abs(dist)>20){step(Math.sign(dist));latched=true}
 },{passive:false})
-function list(show){endPreview();document.body.classList.toggle("listing",show);index.hidden=!show;$('#gallery').hidden=show;menu.setAttribute('aria-expanded',show);menu.innerHTML=show?'Close <span>×</span>':'Index <span>+</span>';if(show){index.scrollTop=0;relax()}else measure()}
+const archiveLabel=menu.innerHTML
+function setArchiveButton(open){
+ menu.setAttribute('aria-expanded',String(open))
+ menu.innerHTML=open?'Close <span>×</span>':archiveLabel
+}
+function list(show){endPreview();document.body.classList.toggle("listing",show);index.hidden=!show;$('#gallery').hidden=show;setArchiveButton(show);if(show){index.scrollTop=0;relax()}else measure()}
 menu.onclick=()=>{
  const bio=!biography.hidden
  if(bio)replaceBio()

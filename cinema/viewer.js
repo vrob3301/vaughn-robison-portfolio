@@ -75,7 +75,7 @@ function screen(p,origin,fromIndex=false,instant=false,viaHistory=false,preserve
  $('#still').hidden=!still
  $('#credit h1').textContent=p[1]
  $('#credit p').textContent=m.local?m.local[0]:p[3]
- $('#back').setAttribute('aria-label',libraryMode?'Back to project index':mode==='orbit'?'Back to orbit':'Back to carousel')
+ $('#back').setAttribute('aria-label',libraryMode?'Back to project archive':mode==='orbit'?'Back to orbit':'Back to carousel')
  const order=seqList()
  source.textContent=String(order.indexOf(p)+1).padStart(2,'0')+'   /   '+String(order.length).padStart(2,'0')
  originalActions(p)
