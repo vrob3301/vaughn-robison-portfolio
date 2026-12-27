@@ -41,7 +41,7 @@ export default function Page() {
             <img className={styles.monogram} src="/vr-monogram-vector.svg" alt="Vaughn Robison" width="180" height="180" />
             <img className={styles.nativity} src="/nativity-traced.webp" alt="The Nativity" width="730" height="710" />
           </div>
-          <a href="mailto:info@vaughn-robison.com">Contact</a>
+          <a href="mailto:info@vaughn-robison.com"><span>Contact</span></a>
         </main>
       )}
     </>
