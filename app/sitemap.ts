@@ -3,6 +3,7 @@ import { projects } from '@/data/projects'
 import { portraitPath, projectImagePaths, siteUrl } from '@/lib/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (process.env.CONTACT_ONLY === 'true') return [{ url: `${siteUrl}/` }]
   return [
     { url: `${siteUrl}/` },
     { url: `${siteUrl}/about`, images: [`${siteUrl}${portraitPath}`], lastModified: '2026-10-17' },

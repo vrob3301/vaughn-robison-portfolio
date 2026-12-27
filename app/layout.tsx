@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import screen from '@/cinema/shell.generated.json'
 
+const contactOnly = process.env.CONTACT_ONLY === 'true'
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#08090c' }
 
@@ -59,12 +60,19 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <head><link rel="stylesheet" href={`/cinema-${screen.tag}.css`} /><link rel="mask-icon" href="/favicon-brown.svg" color="#4A3226" /></head>
-      <body className="dark" suppressHydrationWarning>
+      <head>
+        {!contactOnly && <link rel="stylesheet" href={`/cinema-${screen.tag}.css`} />}
+        <link rel="mask-icon" href="/favicon-brown.svg" color="#4A3226" />
+      </head>
+      <body className="dark" style={contactOnly ? { margin: 0, background: '#08090c' } : undefined} suppressHydrationWarning>
         {children}
-        <div id="portfolio" dangerouslySetInnerHTML={{ __html: screen.shell }} />
-        <Script src={`/cinema-${screen.tag}.js`} strategy="afterInteractive" />
-        <noscript><p>Enable JavaScript to browse the films. <a href="mailto:info@vaughn-robison.com">Email Vaughn Robison</a></p></noscript>
+        {!contactOnly && (
+          <>
+            <div id="portfolio" dangerouslySetInnerHTML={{ __html: screen.shell }} />
+            <Script src={`/cinema-${screen.tag}.js`} strategy="afterInteractive" />
+            <noscript><p>Enable JavaScript to browse the films. <a href="mailto:info@vaughn-robison.com">Email Vaughn Robison</a></p></noscript>
+          </>
+        )}
       </body>
     </html>
   )

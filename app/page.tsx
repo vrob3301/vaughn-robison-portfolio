@@ -1,4 +1,5 @@
 import { profileUrls } from '@/lib/seo'
+import styles from './holding.module.css'
 
 const identity = {
   '@context': 'https://schema.org',
@@ -34,6 +35,12 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(identity).replace(/</g, '\\u003c') }} />
+      {process.env.CONTACT_ONLY === 'true' && (
+        <main className={styles.holding}>
+          <img src="/vr-monogram-vector.svg" alt="Vaughn Robison" width="180" height="180" />
+          <a href="mailto:info@vaughn-robison.com">Contact</a>
+        </main>
+      )}
     </>
   )
 }
