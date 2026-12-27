@@ -283,5 +283,15 @@
     "width": 1880,
     "height": 800,
     "encodingFormat": "image/jpeg"
+  },
+  "/art/paris-fashion-week.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "encodingFormat": "image/jpeg"
+  },
+  "/art/paris-fashion-week-scope.jpg": {
+    "width": 1504,
+    "height": 640,
+    "encodingFormat": "image/jpeg"
   }
 }

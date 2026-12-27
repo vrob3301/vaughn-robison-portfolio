@@ -96,7 +96,13 @@
       "role": "Lead Camera Operator · Editor",
       "cover": "/art/3333.jpg",
       "gallery": [],
-      "original": "https://www.youtube.com/watch?v=ifRwRfdKrOE"
+      "original": "https://www.youtube.com/watch?v=ifRwRfdKrOE",
+      "local": [
+        "Music video",
+        1.7777777777777777,
+        true,
+        159.27
+      ]
     }
   ],
   [
@@ -419,9 +425,14 @@
           true,
           27.63
         ],
-        "src": "/films/stars-out.mp4"
+        "src": "/films/stars-out-excerpt.mp4"
       },
-      "hoverPreview": true
+      "local": [
+        "Music video",
+        1.7777777777777777,
+        true,
+        124.18
+      ]
     }
   ],
   [
@@ -538,9 +549,14 @@
           true,
           17.83
         ],
-        "src": "/films/yah-know.mp4"
+        "src": "/films/yah-know-promo.mp4"
       },
-      "hoverPreview": true
+      "local": [
+        "Music video",
+        1.7777777777777777,
+        true,
+        379.11
+      ]
     }
   ],
   [
@@ -776,6 +792,34 @@
         67.16
       ],
       "original": "https://www.youtube.com/watch?v=cXmS3nC1WVU"
+    }
+  ],
+  [
+    "paris-fashion-week",
+    "Paris Fashion Week",
+    "Film",
+    "HighSnobiety, Short Film",
+    "Camera Operator",
+    "/art/paris-fashion-week-scope.jpg",
+    {
+      "id": "paris-fashion-week",
+      "title": "Paris Fashion Week",
+      "subtitle": "HighSnobiety, Short Film",
+      "body": [
+        "In “Virgil’s Vision,” Abel Paul George takes us through Paris Fashion Week, from the crowd outside the shows to the studios where artists work.",
+        "The first episode of Enigma’s eTV series opens with a tribute to Virgil Abloh. Shot by Vaughn Robison for Xposure."
+      ],
+      "role": "Camera Operator",
+      "cover": "/art/paris-fashion-week.jpg",
+      "gallery": [],
+      "local": [
+        "HighSnobiety, Short Film",
+        1.7777777777777777,
+        true,
+        950.23
+      ],
+      "original": "https://www.youtube.com/watch?v=xawYeQ3mltQ",
+      "featureLabel": "short film"
     }
   ],
   [

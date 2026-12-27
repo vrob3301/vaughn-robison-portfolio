@@ -369,6 +369,20 @@ export const projects: Project[] = [
   },
 
   {
+    id: 'paris-fashion-week',
+    title: 'Paris Fashion Week',
+    subtitle: 'HighSnobiety, Short Film',
+    body: [
+      "In “Virgil’s Vision,” Abel Paul George takes us through Paris Fashion Week, from the crowd outside the shows to the studios where artists work.",
+      "The first episode of Enigma’s eTV series opens with a tribute to Virgil Abloh. Shot by Vaughn Robison for Xposure.",
+    ],
+    role: 'Camera Operator',
+    youtubeId: 'xawYeQ3mltQ',
+    thumbnail: '/art/paris-fashion-week.jpg',
+    cardImage: '/art/paris-fashion-week-scope.jpg',
+  },
+
+  {
     id: 'donda-sessions',
     title: 'THE DONDA SESSIONS',
     titleLine2: 'eTV · EPISODE 2',

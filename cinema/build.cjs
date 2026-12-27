@@ -3,20 +3,28 @@ const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8')
 const screens=JSON.parse(read('screens.json')),logos=JSON.parse(read('logos.json'))
 const publicPath=path.join(__dirname,'../public')
 const output=(file,content)=>fs.writeFileSync(path.join(publicPath,file),content)
-const manifest=JSON.parse(read('documentary/parts.json'))
-const full=path.join(publicPath,'films/same-drugs-doc.mp4')
-const hash=crypto.createHash('sha256')
-const tmp=full+'.partial'
-const fd=fs.openSync(tmp,'w')
-try{
- for(let i=0;i<manifest.count;i++){
-  const part=fs.readFileSync(path.join(__dirname,'documentary',String(i).padStart(2,'0')+'.part'))
-  hash.update(part)
-  fs.writeFileSync(fd,part)
- }
-}finally{fs.closeSync(fd)}
-if(hash.digest('hex')!==manifest.sha256)throw new Error('Incomplete documentary')
-fs.renameSync(tmp,full)
+// Reassemble full-resolution films that exceed the repository's per-file limit.
+function assembleFilm(slug,folder=slug){
+ const manifest=JSON.parse(read(folder+'/parts.json'))
+ const full=path.join(publicPath,'films',slug+'.mp4')
+ const hash=crypto.createHash('sha256')
+ const tmp=full+'.partial'
+ try{
+  const fd=fs.openSync(tmp,'w')
+  try{
+   for(let i=0;i<manifest.count;i++){
+    const part=fs.readFileSync(path.join(__dirname,folder,String(i).padStart(2,'0')+'.part'))
+    hash.update(part)
+    fs.writeFileSync(fd,part)
+   }
+  }finally{fs.closeSync(fd)}
+  if(hash.digest('hex')!==manifest.sha256)throw new Error('Incomplete film: '+slug)
+  fs.renameSync(tmp,full)
+ }finally{fs.rmSync(tmp,{force:true})}
+}
+assembleFilm('same-drugs-doc','documentary')
+assembleFilm('yah-know')
+assembleFilm('paris-fashion-week')
 async function build(){
  const sharp=require('sharp')
  for(const p of screens){

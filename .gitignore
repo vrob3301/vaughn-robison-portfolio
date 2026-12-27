@@ -42,6 +42,8 @@ next-env.d.ts
 
 # Cinema build products
 /public/films/same-drugs-doc.mp4
+/public/films/yah-know.mp4
+/public/films/paris-fashion-week.mp4
 /public/films/*.partial
 /public/cinema-*.css
 /public/cinema-*.js
