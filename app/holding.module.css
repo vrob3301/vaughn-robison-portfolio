@@ -11,11 +11,25 @@
   -webkit-font-smoothing: antialiased;
 }
 
-.holding img {
+.marks {
   grid-row: 2;
-  width: clamp(136px, 21vmin, 212px);
-  height: auto;
+  display: flex;
+  align-items: center;
+  font-size: min(57vw, clamp(136px, 21vmin, 212px));
+  gap: .21em;
+}
+
+/* Keep the SVG's transparent margins out of the horizontal alignment. */
+.monogram {
+  margin-inline: -.18em -.17em;
+  width: 1em;
+  height: 1em;
   filter: brightness(0) invert(.94);
+}
+
+.nativity {
+  width: auto;
+  height: .595em;
 }
 
 .holding a {
