@@ -185,6 +185,12 @@ function player(p,key,options={}){
    const retry=document.createElement('button')
    retry.textContent='Retry playback';retry.onclick=()=>player(p,key,options)
    media.classList.add('fallback','ready');media.append(retry)
+   if(p[6].original&&!reading){
+     const fallback=original.cloneNode(true)
+     fallback.removeAttribute('id')
+     fallback.textContent='Watch original ↗'
+     media.append(fallback)
+   }
  }
  v.src=p[6].fileUrl||'/films/'+p[0]+'.mp4'
  refreshControls();if(!options.stop)resume(v)

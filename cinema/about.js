@@ -70,7 +70,7 @@ function leaveBio(restore){
  bioVideo=null;bioSection=null;bioOrigin=null
 }
 function exitBio(){
- if(bioOrigin!==null){history.back();return}
+ if(bioOrigin!==null||history.state?.panelFrom){history.back();return}
  history.replaceState(null,'','/')
  syncLocation()
 }
@@ -89,7 +89,8 @@ for(const link of [aboutLink,$('#contact'),...document.querySelectorAll('[data-p
  const href=link.getAttribute('href')
  if(!biography.hidden&&location.pathname===href){exitBio();return}
  if(biography.hidden)bioOrigin=location.pathname
- history[biography.hidden?'pushState':'replaceState']({about:true},'',href)
+ if(link.dataset.panel)history.pushState({about:true,panelFrom:location.pathname},'',href)
+ else history[biography.hidden?'pushState':'replaceState']({about:true},'',href)
  displayBio(bioSectionForURL())
  if(e.detail===0)$('#bioFlow').focus({preventScroll:true})
 }

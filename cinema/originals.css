@@ -17,7 +17,7 @@
 #watch b{font-weight:400}
 #watch:hover span,#watch:focus-visible span{background-color:#34353794;transform:translateY(-2px)}
 #watch svg:last-child{margin-left:2px;opacity:.77}
-#dock #original{justify-self:end;gap:5px;font-size:13px;min-height:44px}
+#sheet #original{color:var(--softer);font-size:13px;text-underline-offset:4px}
 #original:hover{text-decoration:underline;text-underline-offset:5px}
 #viewer #status{position:absolute;bottom:calc(var(--bottom) + 12px);z-index:10;left:50%;transform:translateX(-50%);max-width:88vw;padding:11px 19px;border-radius:20px;background:#17171be6;color:#fff;box-shadow:0 2px 22px #0002;font-size:13px;text-align:center;width:max-content;pointer-events:none}
 #status button{pointer-events:auto;margin-left:12px;text-decoration:underline;text-underline-offset:3px;font-weight:500;min-height:24px}
@@ -26,7 +26,6 @@
 @media(max-width:740px){
  #watch{padding-bottom:14px}
  #watch span{height:40px;font-size:12px;gap:10px;padding:0 17px}
- #dock #original{font-size:12px}
 }
 /* Lock the arrows in place as credits change. */
 @media(min-width:741px){
@@ -42,13 +41,10 @@
 
 /* Secondary cuts use the same screen and transport as the featured film. */
 #dock #swapCut{justify-self:end;font-size:13px}
-#moreCut{margin:12px 0 2px;padding:0 17px;min-height:42px;font-size:14px;border-radius:28px;border:1px solid var(--line);background:#8d817711}
-:is(#swapCut,#moreCut) time{font-size:.9em;color:var(--softer);font-variant-numeric:tabular-nums}
-:is(#swapCut,#moreCut):not(.returning) .backMain,:is(#swapCut,#moreCut).returning :is(time,.playExtra){display:none}
-#moreCut:hover{background:#8883}
+#swapCut time{font-size:.9em;color:var(--softer);font-variant-numeric:tabular-nums}
+#swapCut:not(.returning) .backMain,#swapCut.returning :is(time,.playExtra){display:none}
 #swapCut:hover span{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:740px){
  #dock #swapCut{font-size:12px;gap:5px}
- #moreCut{margin-top:4px;font-size:13px}
 }
 @media(max-width:370px){#swapCut time{display:none}}

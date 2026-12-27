@@ -3,7 +3,7 @@
 #controls button{flex:none;min-height:0;width:35px;height:35px;border-radius:50%;transition:background-color .16s,transform .16s;gap:0}
 #controls button:active{transform:scale(.91)}
 #controls svg{height:21px;width:21px;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
-#controls #sound:disabled{opacity:.5;cursor:default}
+#controls #sound:disabled{display:none}
 #controls #sound svg{width:19px;height:19px}
 #controls #expand svg{width:20px;height:20px}
 #controls .speaker,#controls .play,#controls .pause{fill:currentColor;stroke:none}
@@ -103,4 +103,22 @@ body.playing:has(#viewer.idle:not(.read)) header:not(:hover,:focus-within){opaci
  #meter{gap:5px}
  #ticks button{width:3.5px}
  .row strong{font-size:19px}
+}
+/* The portrait player still needs a usable timeline on short screens. */
+#viewer:not(.feature) #frame:not(:fullscreen):not(.wide) #controls{
+ width:clamp(min(265px,86vw),calc(100% - 26px),min(480px,88vw));
+ max-width:calc(100vw - 32px)
+}
+#viewer.read #frame:not(:fullscreen):not(.wide) #controls{
+ width:clamp(min(244px,84vw),calc(100% - 22px),min(465px,88vw))
+}
+@media (orientation:landscape) and (max-width:860px){
+ #viewer.read #frame:not(:fullscreen):not(.wide) #controls{max-width:51vw}
+ #viewer.read #sheet{top:calc(var(--top) - 6px);padding-top:17px}
+}
+
+@media(max-width:440px){
+ #head{padding-top:clamp(82px,12dvh,108px)}
+ #head h1{margin-bottom:6px}
+ .filters{justify-content:space-between;gap:0 4px;font-size:clamp(12px,3.65vw,14px)}
 }

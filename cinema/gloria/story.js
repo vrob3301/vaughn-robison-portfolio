@@ -139,7 +139,7 @@ story.onclick=e=>{
  if(btn.dataset.art){picture(Number(btn.dataset.art));updatePiece();return}
  if(btn.dataset.format){
    const id=btn.dataset.format,art=artVersions[id],el=$('#g-board'),img=el.querySelector('img')
-   el.dataset.art=$('#g-enlarge').dataset.art=id
+   el.dataset.art=id
    el.setAttribute('aria-label','Enlarge '+art.caption)
    if(!img.dataset.board)img.dataset.board=img.srcset
    img.srcset=id==='3'?img.dataset.board:''

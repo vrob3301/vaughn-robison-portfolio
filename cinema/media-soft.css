@@ -49,8 +49,8 @@
 .dark :is(#info,.cb-pages) .press img{
  filter:drop-shadow(0 0 2px #fff3) drop-shadow(0 0 9px #ffeed93b);opacity:1
 }
-:is(#info,.cb-pages) .press:where(:hover,:focus-visible) img{opacity:1}
-.dark :is(#info,.cb-pages) .press:where(:hover,:focus-visible) img{
+:is(#info,.cb-pages) a.press:where(:hover,:focus-visible) img{opacity:1}
+.dark :is(#info,.cb-pages) a.press:where(:hover,:focus-visible) img{
  filter:drop-shadow(0 0 3px #fff5) drop-shadow(0 0 11px #ffeed962)
 }
 @media(prefers-reduced-motion:reduce){#frame>.spill,#frame #reflection,:is(#info,.cb-pages) .press img{transition:none}}

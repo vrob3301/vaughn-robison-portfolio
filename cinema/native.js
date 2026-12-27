@@ -27,7 +27,7 @@ const planes=pjs.map((p,i)=>{
  el.innerHTML='<img class="bloom" alt=""><span class="surface"><img class="print" alt=""><div class="veil"><img alt="" class="mist"></div><div class="skin"></div><div class="edge"></div><div class="fog"></div></span>'
  el.querySelectorAll('img').forEach(im=>{im.src=p[5];im.draggable=false})
  el.setAttribute('aria-label',p[1]);field.append(sh,el)
- tick.innerHTML='<i></i>';tick.title=p[1];tick.setAttribute('aria-label','Show '+p[1]);tick.onclick=e=>pick(i,e.detail===0);$('#ticks').append(tick);el.onclick=e=>{if(e.detail===0&&!drag)openFrame(i,true)}
+ tick.tabIndex=-1;tick.innerHTML='<i></i>';tick.title=p[1];tick.setAttribute('aria-label','Show '+p[1]);tick.onclick=e=>pick(i,e.detail===0);$('#ticks').append(tick);el.onclick=e=>{if(e.detail===0&&!drag)openFrame(i,true)}
  return {el,sh,tick,fog:el.querySelector(".fog"),blur:el.querySelector('.mist'),glare:el.querySelector('.skin'),bloom:el.querySelector('.bloom'),print:el.querySelector('.print')}
 })
 let project;try{project=projection(stage,planes,request)}catch(err){console.warn(err)}
@@ -36,7 +36,10 @@ function label(i){
  planes[selection]?.el.removeAttribute('aria-current')
  selection=i;planes[i].el.setAttribute('aria-current','true')
  let p=pjs[i];$('#title').textContent=p[1];$('#detail').textContent=p[3];$('#number').textContent=String(i+1).padStart(2,'0');$('#label').title='Open '+p[1]
- planes.forEach((pl,j)=>pl.tick.setAttribute('aria-pressed',i===j))
+ planes.forEach((pl,j)=>{
+   pl.tick.setAttribute('aria-pressed',i===j)
+   pl.tick.tabIndex=i===j?0:-1
+ })
 }
 function measure(){
  w=stage.clientWidth;h=stage.clientHeight;if(!w||!h)return
@@ -286,7 +289,16 @@ stage.addEventListener('wheel',e=>{
  if(!latched&&Math.abs(dist)>20){step(Math.sign(dist));latched=true}
 },{passive:false})
 function list(show){endPreview();document.body.classList.toggle("listing",show);index.hidden=!show;$('#gallery').hidden=show;menu.setAttribute('aria-expanded',show);menu.innerHTML=show?'Close <span>×</span>':'Index <span>+</span>';if(show){index.scrollTop=0;relax()}else measure()}
-menu.onclick=()=>{if(!biography.hidden){replaceBio();if(active)shut(false,true);list(true);return}if(active){shut(false,true);list(true)}else list(index.hidden)};$('#home').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(!biography.hidden)replaceBio();if(active)shut(false,true);list(false);view('front',!e.detail);turn(Math.round(spin.x/N)*N,!e.detail)}
+menu.onclick=()=>{
+ const bio=!biography.hidden
+ if(bio)replaceBio()
+ if(active){
+   shut(false,true)
+   $('.filters button').click()
+   list(true)
+ }else if(!bio||index.hidden)list(index.hidden)
+}
+$('#home').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(!biography.hidden)replaceBio();if(active)shut(false,true);list(false);view('front',!e.detail);turn(Math.round(spin.x/N)*N,!e.detail)}
 document.onkeydown=e=>{if(e.altKey||e.metaKey||e.ctrlKey)return
  if(!biography.hidden){if(e.key==='Escape')exitBio();return}
  if(active){if(!dialog.open&&playerKeys(e))return;if(e.key==='Escape'){if(dialog.open)dialog.close();else if(reading)notes(false);else shut()}else if(!e.target.closest('video,input')){if(e.key==='ArrowLeft')dialog.open?picture(photoIndex-1):navigate(-1);if(e.key==='ArrowRight')dialog.open?picture(photoIndex+1):navigate(1)}return}
@@ -299,10 +311,14 @@ document.onkeydown=e=>{if(e.altKey||e.metaKey||e.ctrlKey)return
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1,true)}
  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();view(e.key==='ArrowUp'?'orbit':'front',true)}
 }
+let indexProjects=projects
 for(let name of ['All','Film','Music','Commercial','Live','Design']){
  let f=document.createElement('button');f.textContent=name;$('.filters').append(f);f.onclick=()=>{endPreview();
  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===f))
- $('#rows').innerHTML=projects.map((p,i)=>name==='All'||p[2]===name?'<a class="row" data-key="'+p[0]+'" href="/work/'+p[0]+'"><span class="mono">'+String(i+1).padStart(2,'0')+'</span><span class="thumb"><span class="surface"><img alt="" loading="lazy" src="'+p[5]+'"></span></span><strong>'+p[1]+'</strong><span class="context">'+p[3]+'</span><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13"/></svg></a>':'').join('')
+ indexProjects=name==='All'?projects:projects.filter(p=>p[2]===name)
+ $('#head h1 sup').textContent=indexProjects.length
+ $('#head h1 span').textContent=name==='All'?'All work':name
+ $('#rows').innerHTML=indexProjects.map((p,i)=>'<a class="row" data-key="'+p[0]+'" href="/work/'+p[0]+'"><span class="mono">'+String(i+1).padStart(2,'0')+'</span><span class="thumb"><span class="surface"><img alt="" loading="lazy" src="'+p[5]+'"></span></span><strong>'+p[1]+'</strong><span class="context">'+p[3]+'</span><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13"/></svg></a>').join('')
  for(const image of index.querySelectorAll('.thumb img'))setExhibit(image)
  index.scrollTop=0}}
 //__PREVIEW__

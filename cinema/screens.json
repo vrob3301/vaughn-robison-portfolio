@@ -118,8 +118,7 @@
       "role": "3D Design · Spatial Concept Development",
       "context": {
         "text": "Device recognition · Stem Player received a Special Mention in TIME’s Best Inventions of 2022.",
-        "sourceLabel": "TIME",
-        "sourceUrl": "https://time.com/collections/best-inventions-2022/6230491/stem-player/"
+        "sourceLabel": "TIME"
       },
       "posterAspect": "16 / 9",
       "posterMaxWidth": 900,
@@ -211,10 +210,10 @@
       "cover": "/art/new-bible-belt.jpg",
       "gallery": [],
       "local": [
-        "Event trailer",
+        "Documentary trailer",
         1.7777777777777777,
         true,
-        47.48
+        64.128
       ],
       "original": "https://vimeo.com/1171405239"
     }
@@ -328,7 +327,7 @@
     {
       "id": "pepsi-just-don",
       "title": "PEPSI × JUST DON",
-      "subtitle": "Commercial Production",
+      "subtitle": "XPOSURE",
       "body": [
         "Pepsi and Just Don meet through Chicago's sports culture in a campaign film produced through XPOSURE.",
         "The film premiered at a Pepsi event at the DuSable Black History Museum and Education Center, placing the collaboration in the city that shaped it."
@@ -346,9 +345,14 @@
           false,
           7.17
         ],
-        "src": "/films/pepsi-just-don.mp4"
+        "src": "/films/pepsi-just-don-stills.mp4"
       },
-      "hoverPreview": true
+      "local": [
+        "Campaign film",
+        0.5625,
+        true,
+        38.4
+      ]
     }
   ],
   [

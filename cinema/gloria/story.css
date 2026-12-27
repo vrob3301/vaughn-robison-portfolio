@@ -67,7 +67,7 @@
 .g-screen .g-poster img{-webkit-mask:var(--window,none) center / 100% 100% no-repeat;mask:var(--window,none) center / 100% 100% no-repeat}
 .g-screen #frame .poster{object-fit:contain}
 @media(hover:hover){
- #gloria a:hover,.g-larger:hover,.g-editions button:hover{text-decoration:underline;text-underline-offset:5px}
+ #gloria a:hover,.g-editions button:hover{text-decoration:underline;text-underline-offset:5px}
 }
 .g-pair{display:grid;grid-template-columns:1fr .5625fr;align-items:center;gap:3%;max-width:calc(var(--flow) * 1.4);margin:auto}
 .g-notes{display:grid;grid-template-columns:60% 1fr;gap:6.5%;align-items:center}
@@ -75,8 +75,6 @@
 .g-notes dl div+div{margin-top:1.55em}
 .g-notes dt{font:400 clamp(22px,1.9vw,36px)/1.1 "Times New Roman",serif;letter-spacing:-.025em}
 .g-notes dd{font-size:clamp(14px,1.06vw,18px);color:var(--softer);line-height:1.52;margin:7px 0 0;text-wrap:pretty}
-.g-larger{display:flex;margin:7px auto 0;font-size:13px;color:var(--softer)}
-.g-larger span{font-size:18px}
 .g-editions{display:flex;gap:clamp(14px,2.45vw,40px);font-size:14px;flex-wrap:wrap;row-gap:0;color:var(--softer);margin-bottom:14px}
 .g-editions [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
 #g-board:not([data-art="3"]) img{height:min(56vw,68dvh)}

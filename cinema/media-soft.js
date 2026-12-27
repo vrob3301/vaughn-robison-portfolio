@@ -127,5 +127,9 @@ function paintSpill(video,ctx,[u,v]=fullPicture){
 function pressCredit(ctx){
  const {png,width}=pressMarks[ctx.sourceLabel]
  const label=esc(ctx.sourceLabel)
- return '<aside><p>'+esc(ctx.text)+'</p><a class="press" href="'+esc(ctx.sourceUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+label+' (opens in a new tab)" title="'+label+'"><img alt="'+label+'" width="'+width+'" src="'+png+'"></a></aside>'
+ const mark='<img alt="'+label+'" width="'+width+'" src="'+png+'">'
+ const credit=ctx.sourceUrl
+   ? '<a class="press" href="'+esc(ctx.sourceUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+label+' (opens in a new tab)" title="'+label+'">'+mark+'</a>'
+   : '<span class="press">'+mark+'</span>'
+ return '<aside><p>'+esc(ctx.text)+'</p>'+credit+'</aside>'
 }
