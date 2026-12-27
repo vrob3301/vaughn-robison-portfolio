@@ -25,6 +25,8 @@ function assembleFilm(slug,folder=slug){
 assembleFilm('same-drugs-doc','documentary')
 assembleFilm('yah-know')
 assembleFilm('paris-fashion-week')
+assembleFilm('hip-hop-nation')
+assembleFilm('black-star-line-festival')
 async function build(){
  const sharp=require('sharp')
  for(const p of screens){

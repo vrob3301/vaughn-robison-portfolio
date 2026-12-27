@@ -594,9 +594,14 @@
           true,
           13.74
         ],
-        "src": "/films/bad-boys-2.mp4"
+        "src": "/films/bad-boys-2-excerpt.mp4"
       },
-      "hoverPreview": true
+      "local": [
+        "Music video",
+        1.7777777777777777,
+        true,
+        159.59
+      ]
     }
   ],
   [
@@ -627,9 +632,14 @@
           true,
           27.71
         ],
-        "src": "/films/buried-alive.mp4"
+        "src": "/films/buried-alive-excerpt.mp4"
       },
-      "hoverPreview": true
+      "local": [
+        "Music video",
+        1.7777777777777777,
+        true,
+        181.6
+      ]
     }
   ],
   [
@@ -660,9 +670,14 @@
           true,
           29.95
         ],
-        "src": "/films/highs-and-lows.mp4"
+        "src": "/films/highs-and-lows-excerpt.mp4"
       },
-      "hoverPreview": true
+      "local": [
+        "Music video",
+        1.7777777777777777,
+        true,
+        276.83
+      ]
     }
   ],
   [
@@ -694,9 +709,14 @@
           true,
           40.87
         ],
-        "src": "/films/hip-hop-nation.mp4"
+        "src": "/films/hip-hop-nation-excerpt.mp4"
       },
-      "hoverPreview": true
+      "local": [
+        "Virtual concert",
+        1.7777777777777777,
+        true,
+        455.27
+      ]
     }
   ],
   [
@@ -786,12 +806,23 @@
       "cover": "/art/black-star-line-festival.jpg",
       "gallery": [],
       "local": [
-        "Festival recap",
-        0.562962962962963,
+        "Festival film",
+        1.7777777777777777,
         true,
-        67.16
+        185.83
       ],
-      "original": "https://www.youtube.com/watch?v=cXmS3nC1WVU"
+      "original": "https://www.youtube.com/watch?v=cXmS3nC1WVU",
+      "extra": {
+        "label": "Recap",
+        "cut": [
+          "Festival recap",
+          0.562962962962963,
+          true,
+          67.16
+        ],
+        "src": "/films/black-star-line-festival-recap.mp4"
+      },
+      "featureLabel": "festival film"
     }
   ],
   [

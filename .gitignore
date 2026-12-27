@@ -44,6 +44,8 @@ next-env.d.ts
 /public/films/same-drugs-doc.mp4
 /public/films/yah-know.mp4
 /public/films/paris-fashion-week.mp4
+/public/films/hip-hop-nation.mp4
+/public/films/black-star-line-festival.mp4
 /public/films/*.partial
 /public/cinema-*.css
 /public/cinema-*.js
