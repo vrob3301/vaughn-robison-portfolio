@@ -1,12 +1,6 @@
 const biography=$('#biography'),aboutLink=$('#about'),chapters=[...document.querySelectorAll('#chapters button')]
 const bioPath=id=>id==='overview'?'/about':('/about#'+id)
 let bioOrigin=null,bioVideo=null,bioSection=null
-function bioLights(){
- const dark=document.body.classList.contains('dark')
- $('#bioTheme span').textContent=dark?'Lights on':'Lights off'
- $('#bioTheme').setAttribute('aria-pressed',String(dark))
-}
-$('#bioTheme').onclick=()=>{$('#theme').click();bioLights()}
 function bioSectionForURL(){
  if(location.pathname==='/contact')return 'contact'
  if(location.pathname==='/publications')return 'publications'
@@ -25,7 +19,6 @@ function displayBio(id){
 
    menu.innerHTML='Index <span>+</span>';menu.setAttribute('aria-expanded','false')
 
-   bioLights()
  }
  bioSection=id
  const isContact=id==='contact',isPress=id==='publications'

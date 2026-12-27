@@ -11,7 +11,9 @@ header{top:max(env(safe-area-inset-top),clamp(13px,3vh,52px))}nav{gap:clamp(20px
 #home img{width:1.45em;margin-left:-.2em;filter:brightness(.6)}.dark #home img{filter:brightness(0) invert(.94)}
 #menu span{font-size:18px;line-height:1;font-weight:300}
 footer{bottom:max(env(safe-area-inset-bottom),clamp(10px,2.4vh,60px));pointer-events:none}footer button{pointer-events:auto;font-size:13px;gap:10px}
-#theme i{width:15px;height:15px;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.themeSwitch{width:44px;height:44px;border-radius:50%}
+#theme{margin-inline-start:-14px}
+.themeSwitch i{display:block;width:15px;height:15px;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 #stage{position:absolute;inset:0;cursor:grab;touch-action:none;isolation:isolate}
 #stage.grabbing,#stage.grabbing *{cursor:grabbing!important}
 #field{position:absolute;top:50%;left:50%;width:0;height:0;perspective-origin:0 0}

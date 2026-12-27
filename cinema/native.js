@@ -181,7 +181,13 @@ function step(k,instant=false){if(active){navigate(k);return}
 $('#next').onclick=e=>step(1,!e.detail);$('#prev').onclick=e=>step(-1,!e.detail)
 $('#label').onclick=e=>openFrame(selection,!e.detail)
 $('#tilt').onclick=e=>view(mode==='front'?'orbit':'front',!e.detail)
-$('#theme').onclick=()=>{let d=document.body.classList.toggle('dark');$('#theme span').textContent=d?'Lights on':'Lights off';$('#theme').setAttribute('aria-pressed',d);request()}
+const themeSwitches=document.querySelectorAll('.themeSwitch')
+function toggleTheme(){
+ const dark=document.body.classList.toggle('dark')
+ for(const button of themeSwitches)button.setAttribute('aria-pressed',String(dark))
+ request()
+}
+for(const button of themeSwitches)button.onclick=toggleTheme
 function relax(){hover(-1);go(pan,0);go(rise,0)}
 const fingers=new Map()
 function span(){
