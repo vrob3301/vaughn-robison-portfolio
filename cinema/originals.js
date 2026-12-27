@@ -1,6 +1,5 @@
 const watch=$('#watch'),original=$('#original'),swap=$('#swapCut')
 const alternateCuts={
- 'in-whose-name':'Two-minute trailer',
  'chance-the-rapper':'Los Angeles recap',
  'black-star-line-festival':'Festival film',
  'writings-on-the-wall':'Official trailer'
